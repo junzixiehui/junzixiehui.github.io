@@ -410,4 +410,4 @@ Meta 的技术文章披露了以下安全分工：
 | [Meta：Muse 发布说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) | Secure VM 与 Sentinel 的公开定位 | 第六节 | 单源 |
 | [Meta：How We Built Safety Into Muse](https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse) | 内部权限分离、凭证、出口与隐私边界 | 第六节 | 单源 |
 
-系列关联：[Agent 工具](./02-Agent工具-理论体系与最佳实践.md)、[Agent Harness 权限设计](./03-Agent权限-理论体系与最佳实践.md)、[Agent 上下文工程](./01-Agent上下文工程-理论体系与最佳实践.md)、[Agent 日志模型](./06-Agent日志模型-可观测性-通用版.md)、[Agent 评测](./09-Agent评测-理论体系与最佳实践.md)。
+系列关联：[Agent 工具](../tools/)、[Agent Harness 权限设计](../permissions/)、[Agent 上下文工程](../context/)、[Agent 日志模型](../observability/)、[Agent 评测](../evaluation/)。
