@@ -15,13 +15,22 @@ const { title = 'Star Grek', description = 'Star Grek 的个人网站。关于�
     <a class="brand" href="/">Star Grek<span>.</span></a>
     <nav aria-label="主导航">
       <a href="/collections/" aria-current={home ? undefined : 'page'}>合集</a>
-      <a href="/#about">关于</a>
+      <a href="/#writing">文章</a>
+      <a href="#about">关于</a>
     </nav>
   </header>
   <main id="main" class="wrap"><slot /></main>
-  <footer class="wrap bar">
-    <a class="brand" href="/">Star Grek<span>.</span></a>
-    <a href="https://github.com/junzixiehui">GitHub ↗</a>
+  <footer id="about" class="wrap footer">
+    <div>
+      <a class="brand" href="/">Star Grek<span>.</span></a>
+      <p>写思维模型，也记录 AI Agent、产品与工程实践。</p>
+      <a href="https://github.com/junzixiehui">GitHub ↗</a>
+    </div>
+    <section aria-labelledby="wechat-title">
+      <h2 id="wechat-title">微信公众号 · 计算机思维模型</h2>
+      <p>用计算机和工程视角理解复杂问题，分享可以迁移到工作与生活的思维模型。</p>
+      <p>在微信搜索「计算机思维模型」。</p>
+    </section>
   </footer>
 </body>
 </html>
@@ -38,7 +47,11 @@ const { title = 'Star Grek', description = 'Star Grek 的个人网站。关于�
   .bar a:hover,.bar [aria-current] { color:var(--accent); }
   .brand { font-size:1.25rem; font-weight:750; letter-spacing:-.035em; }
   .brand span { color:#e9bc8f; }
-  footer.bar { border-top:1px solid var(--line); border-bottom:0; margin-top:clamp(3rem,9vw,8rem); }
+  .footer { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,8vw,7rem); border-top:1px solid var(--line); margin-top:clamp(3rem,9vw,8rem); padding:clamp(2.5rem,6vw,5rem) 0; }
+  .footer .brand { color:inherit; text-decoration:none; font-size:1.85rem; }
+  .footer h2 { font-size:clamp(1.2rem,2.5vw,1.65rem); line-height:1.35; margin:.3rem 0 .65rem; }
+  .footer p { color:var(--muted); max-width:36ch; margin:.6rem 0; }
+  @media(max-width:620px) { .footer { grid-template-columns:1fr; } .bar nav { gap:.75rem; } }
   .skip { position:absolute; left:1rem; top:1rem; transform:translateY(-200%); background:#141619; padding:.5rem; }
   .skip:focus { transform:none; }
 </style>
