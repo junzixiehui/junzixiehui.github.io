@@ -75,25 +75,7 @@ Agent Loop 是 Harness 的心脏。模型本身只会一件事：收到一段文
 
 ### 知识关联图
 
-```mermaid
-flowchart TB
-    LOOP["00 循环<br/>消息循环引擎（本篇）"]
-    CE["01 上下文工程<br/>经营循环每轮重发的窗口"]
-    T["02 工具<br/>循环里的动作节点"]
-    P["03 权限<br/>挂在循环的分发阶段"]
-    O["04 编排 / 05 规划<br/>循环之上的控制层"]
-    L["06/07 日志模型<br/>消费循环吐出的 Turn 证据"]
-    E["09 评测<br/>用循环证据算质量信号"]
-    SUB["子代理<br/>又一条独立的循环"]
-
-    LOOP -->|"每轮组装请求时消费"| CE
-    LOOP -->|"分发阶段执行"| T
-    T -->|"门控挂载点"| P
-    O -->|"下发输入、消费终态"| LOOP
-    LOOP -->|"turn_end / step 事件"| L
-    L --> E
-    LOOP -->|"隔离出的并发单元"| SUB
-```
+<figure class="diagram"><a href="/images/agent-design/loop-01.webp"><img src="/images/agent-design/loop-01.webp" width="1556" height="856" loading="lazy" decoding="async" alt="知识关联图"></a></figure>
 
 ---
 
@@ -149,19 +131,7 @@ Codex 的核心循环 `run_turn` 的文档注释把这条语义写得极清楚�
 
 ### 2.1 六个阶段
 
-```mermaid
-flowchart TB
-    A["① 组装请求<br/>system prompt + 历史 + 工具清单<br/>（压缩检查在此发生）"]
-    B["② 模型调用<br/>流式 SSE，接入层重试"]
-    C["③ 流式解析<br/>文本 delta 直转 UI<br/>tool_call 分片按序累积"]
-    D{"④ 终止判定"}
-    E["⑤ 分发执行<br/>校验→门控→运行→格式化<br/>（02 篇六道工序在此）"]
-    F["⑥ 结果回注<br/>tool_result 追加进消息数组"]
-
-    A --> B --> C --> D
-    D -->|"纯文本"| DONE["Turn 自然结束"]
-    D -->|"tool_call"| E --> F --> A
-```
+<figure class="diagram"><a href="/images/agent-design/loop-02.webp"><img src="/images/agent-design/loop-02.webp" width="835" height="1384" loading="lazy" decoding="async" alt="2.1 六个阶段"></a></figure>
 
 逐个阶段过一遍，重点讲每个阶段挂了什么、容易错什么。
 
@@ -241,15 +211,7 @@ flowchart TB
 
 ### 4.1 三种干预的循环语义
 
-```mermaid
-flowchart LR
-    subgraph LOOP["循环进行中"]
-        S1["① 组装"] --> S2["② 采样中…"] --> S3["⑤ 工具执行中…"]
-    end
-    ESC["Interrupt 打断<br/>停止当前动作<br/>消息数组完整保留"] -.-> S3
-    STEER["Steering 插话<br/>注入新输入到活动 Turn<br/>不打断当前动作"] -.-> S2
-    ABORT["Abort 取消<br/>放弃后续执行<br/>已落账 Turn 保留"] -.-> LOOP
-```
+<figure class="diagram"><a href="/images/agent-design/loop-03.webp"><img src="/images/agent-design/loop-03.webp" width="1524" height="473" loading="lazy" decoding="async" alt="4.1 三种干预的循环语义"></a></figure>
 
 **Interrupt（打断）**：中止当前正在进行的动作（采样或工具执行），但**消息数组和已完成的步骤全部保留**。循环停在两次采样请求之间，处于"待命"状态——用户的下一条输入驱动新的 Turn，之前的历史仍在上下文里，所以才能"改道"。Codex 专门提供了 `interrupted_turn()` 接口：只有当被中断 Turn 的输入已经持久化（"caller must flush the rollout"）才算捕获成功，保证中断后可以从这个点恢复【单源：Codex 开源仓库，`codex_thread.rs`】。
 
@@ -277,7 +239,7 @@ flowchart LR
 
 > **把门控做成一个工具调用。** 循环调用 `ask_user` 这个工具，工具的执行过程就是"等用户回答"——用户提交答案就是工具返回结果，答案作为 tool_result 回注，循环继续。
 
-这个设计把门控完全装进了循环的既有机制：不需要给循环发明"暂停"这个新状态，一次超长的工具调用就是暂停；用户的回答天然进了消息数组，持久化、可回放、可观测全自动获得。前一章审批与 interrupt 的同构关系，在这里收束成一句话：**所有阻塞式人机交互，都可以表示为一次工具调用**【本文综合】。
+这个设计把门控完全装进了循环的既有机制：不需要给循环发明"暂停"这个新状态，一次超长的工具调用就是暂停；用户的回答天然进了消息数组，持久化、可回放、可观测全自动获得。前一章审批与 interrupt 的同构关系，在这里收束成一句话：<strong class="reading-key">所有阻塞式人机交互，都可以表示为一次工具调用</strong>【本文综合】。
 
 > 通用示例：按任务挂载工具，调用前校验输入和权限，执行后记录结果及错误类型。
 
@@ -401,15 +363,7 @@ Claude Code 文档对委托消息的描述揭示了隔离的完整边界："Clau
 
 **循环把"一次生成"变成"一段过程"。** 模型的一次调用是抽奖，循环把成百次调用串成有证据、可打断、能暂停、可回放的过程。而 Harness 设计的核心动作，是把一切人机交互翻译成循环语义：
 
-```mermaid
-flowchart LR
-    G["门控阻塞"] -->|"等人的工具调用"| LOOP
-    I["用户 Esc"] -->|"停在消息边界的 interrupt"| LOOP
-    ST["用户插话"] -->|"注入活动 Turn 的 steering"| LOOP
-    B["预算熔断"] -->|"事件流旁观 + abort 句柄"| LOOP
-    SUB2["子代理"] -->|"又一条循环，摘要回注"| LOOP
-    LOOP["Agent Loop<br/>状态 = 消息数组"]
-```
+<figure class="diagram"><a href="/images/agent-design/loop-04.webp"><img src="/images/agent-design/loop-04.webp" width="902" height="688" loading="lazy" decoding="async" alt="观点钉子"></a></figure>
 
 翻译完成之后，持久化、观测、审计、恢复这些系统能力全部自动获得——这就是"把人机交互翻译成循环语义"值钱的原因。
 

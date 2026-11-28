@@ -42,17 +42,7 @@ next: orchestration
 
 读完这篇，你就可以：画出一个 Agent 的资源边界；解释三类隔离机制；逐条排查数据离开系统的路径；根据官方资料比较企业实践；区分安全执行环境与云端虚拟机；为自己的 Agent 选择隔离方式并写出验证项目。
 
-```mermaid
-flowchart TD
-    A[Agent 循环：提出下一步动作] --> B[工具：执行动作]
-    B --> C[权限：决定动作是否获准]
-    C --> D[沙箱：强制限制执行范围]
-    D --> E[文件、进程、网络与外部服务]
-    F[上下文工程：处理外部输入] --> A
-    D --> G[日志：记录允许、拒绝与越界请求]
-    G --> H[评测：验证边界与任务完成率]
-    H --> C
-```
+<figure class="diagram"><a href="/images/agent-design/sandbox-01.webp"><img src="/images/agent-design/sandbox-01.webp" width="1057" height="1135" loading="lazy" decoding="async" alt="本文的问题清单"></a></figure>
 
 ## 一、沙箱是什么：给程序一组无法自行扩大的权限
 
@@ -168,19 +158,7 @@ Linux 官方分别说明了 [cgroup v2](https://docs.kernel.org/admin-guide/cgro
 
 代码运行环境与模型调用环境可能位于不同地方。即使终端进程无法访问互联网，Harness 仍可能将读取结果放入模型请求。必须明确每条链路是否允许传输相应的数据。
 
-```mermaid
-flowchart LR
-    A[公司文件与业务数据] --> B[受限工具执行环境]
-    B --> C[Harness：组装上下文]
-    C --> D[企业模型网关]
-    D --> E[获准的模型服务]
-    B --> F[网络出口检查]
-    F --> G[软件源与获准网站]
-    C --> H[远程工具授权检查]
-    H --> I[邮件、工单与业务 API]
-    C --> J[日志与产物检查]
-    J --> K[获准的存储和查看者]
-```
+<figure class="diagram"><a href="/images/agent-design/sandbox-02.webp"><img src="/images/agent-design/sandbox-02.webp" width="1891" height="558" loading="lazy" decoding="async" alt="2. 信息外传需要画出完整数据流"></a></figure>
 
 这张图是企业设计检查图，代表需要控制的路径；具体产品的实际链路需要逐项调查。
 
@@ -321,7 +299,7 @@ Meta 的技术文章披露了以下安全分工：
 | 持续操作个人账户或企业系统 | 持久受限环境、凭证服务、工具网关与准确审批 | 权限长期存在，错误影响真实账户 |
 | 敏感数据必须保留在企业范围 | 企业控制的完整数据处理链路 | 单独的工具隔离无法覆盖模型与日志传输 |
 
-【本文综合】“只读”也要检查含义。读取敏感数据后允许发送消息，就已经形成外传路径；读取仓库后执行构建，则已经拥有代码执行能力。
+【本文综合】“只读”也要检查含义。<strong class="reading-key">读取敏感数据后允许发送消息，就已经形成外传路径</strong>；读取仓库后执行构建，则已经拥有代码执行能力。
 
 ### 对 Agent 设计与开发的作用
 

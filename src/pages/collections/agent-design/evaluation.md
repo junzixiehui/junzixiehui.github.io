@@ -13,7 +13,7 @@ next: memory
 >
 > 这是一篇面向所有 Agent 系统的评测方法论指南：不绑定任何框架、任何语言、任何产品。无论你在做编码 Agent、客服 Agent 还是个人助理平台，只要你需要回答"我的 Agent 到底行不行、这次改动是变好了还是变坏了"，这篇文章都适用。
 >
-> 它与《Agent 日志模型与可观测性设计指南》是姊妹篇：**日志回答"它做了什么"，评测回答"它做得怎么样"**。
+> 它与《Agent 日志模型与可观测性设计指南》是姊妹篇：<strong class="reading-key">日志回答"它做了什么"，评测回答"它做得怎么样"</strong>。
 
 ---
 
@@ -29,17 +29,7 @@ next: memory
 
 ### 与其他知识的关联
 
-```
-可观测性（日志模型）──提供证据：trace、工具调用、上下文快照
-                                        │
-可测试性（单元测试）──守住底线：确定性壳层的 pass/fail
-                                        │
-                                        ▼
-                          【评 测】回答"好不好、稳不稳、差在哪"
-                                        │
-                                        ▼
-                          记忆/自进化/流程优化──消费分数，驱动改进
-```
+<figure class="diagram"><a href="/images/agent-design/evaluation-01.webp"><img src="/images/agent-design/evaluation-01.webp" width="897" height="383" loading="lazy" decoding="async" alt="与其他知识的关联"></a></figure>
 
 三者关系：**测试守底线（对不对），评测拉上限（好不好），可观测性给两者供弹药（凭什么这么说）**。
 
@@ -317,13 +307,7 @@ Agent 评测的主流是**真实执行**（SWE-bench、τ-bench 都是真跑）�
 
 Anthropic 倡导的工作流，与 TDD 同构：
 
-```
-改定义（prompt/工具/流程/模型）
-  → 跑离线评测集（回归 + 对比基线）
-  → 分析：分数变了哪里？为什么？
-  → 错误分析：新失败样本 → 蒸馏入回归集
-  → 再改
-```
+<figure class="diagram"><a href="/images/agent-design/evaluation-02.webp"><img src="/images/agent-design/evaluation-02.webp" width="529" height="239" loading="lazy" decoding="async" alt="9.1 迭代节奏"></a></figure>
 
 评测集随迭代**持续生长**：每个修掉的问题都该留下一个回归样本，保证它不再回来。
 
@@ -353,22 +337,7 @@ Anthropic 倡导的工作流，与 TDD 同构：
 
 ## 收束：一张全景图
 
-```
-                    ┌──────────────── 理论支柱 ────────────────┐
-                    │ 测量论 · 判定范式 · 评测集理论 · Goodhart   │
-                    └───────────────────┬─────────────────────┘
-                                        │
-   ┌────────────────────────────────────┼────────────────────────────────────┐
-   │                                    ▼                                    │
-   │  Dataset ────▶ Executor ────▶ Grader ────▶ Metric ────▶ Consumer        │
-   │  分布代表性    受控实验       分级混合      pass^k       门/趋势/信号      │
-   │  金标+回流     真实执行       偏差防御      基线差值     越少越可信       │
-   │  防泄漏       模拟用户       meta-eval    分布思维                      │
-   └────────────────────────────────────────────────────────────────────────┘
-                                        │
-              测试守底线 ◀── 划江而治 ──▶ 评测拉上限 ──▶ 自进化消费分数
-              （断言，每次提交）          （分布，按迭代）  （Goodhart 兜底）
-```
+<figure class="diagram"><a href="/images/agent-design/evaluation-03.webp"><img src="/images/agent-design/evaluation-03.webp" width="1150" height="564" loading="lazy" decoding="async" alt="收束：一张全景图"></a></figure>
 
 评测的全部心法浓缩成三句话：
 

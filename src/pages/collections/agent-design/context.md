@@ -21,7 +21,7 @@ next: tools
 
 上下文工程（Context Engineering）决定 Agent 当场能发挥几成。
 
-其他一切能力建设——接工具、挂知识库、沉淀记忆——产出的都是"可注入的内容"；而这些内容**只有进入上下文窗口，才对模型生效**。窗口里没有的事实，模型不知道；窗口里淹没的工具描述，模型调不对；窗口里过期的教训，模型照错执行。一句话：**模型决定 Agent 智商的下限，上下文工程决定它当场能发挥的上限。**
+其他一切能力建设——接工具、挂知识库、沉淀记忆——产出的都是"可注入的内容"；而这些内容<strong class="reading-key">只有进入上下文窗口，才对模型生效</strong>。窗口里没有的事实，模型不知道；窗口里淹没的工具描述，模型调不对；窗口里过期的教训，模型照错执行。一句话：**模型决定 Agent 智商的下限，上下文工程决定它当场能发挥的上限。**
 
 窗口又是稀缺的。它容量有限、按 token 计价、每轮调用全量重发、还会随内容增多出现注意力衰减。往里塞东西零门槛，但每一行都有代价。这与其他工程领域的高度成熟形成了刺眼的反差：没有人会不加管理地往内存里塞对象、往缓存里塞数据，而大量 Agent 系统正在不加管理地往窗口里塞一切。
 
@@ -35,15 +35,7 @@ next: tools
 
 ### 与其他知识的关联
 
-```mermaid
-flowchart TB
-    T[工具篇：产出工具定义] --> W[上下文窗口<br>本文：唯一的资源消费现场]
-    M[记忆篇：产出记忆/知识条目] --> W
-    SK[技能层：产出 Skill 目录] --> W
-    W -->|窗口里的事实决定| AG[Agent 当场发挥]
-    AG -->|token/命中率数据流入| OB[日志篇/评测篇<br>度量：管得好不好]
-    OB -->|产出注入策略调整| W
-```
+<figure class="diagram"><a href="/images/agent-design/context-01.webp"><img src="/images/agent-design/context-01.webp" width="1276" height="744" loading="lazy" decoding="async" alt="与其他知识的关联"></a></figure>
 
 整条链：**各能力层生产内容，窗口消费内容，观测层度量消费效果，评测产出注入策略的调整信号。** 本文讲中间那一环。
 
@@ -185,15 +177,7 @@ flowchart TB
 | 删除（淘汰） | 主动清理：压缩历史、截断工具结果、清除污染源 | 什么该走 | 病症 1/5：污染、错误固化 |
 | 查询（度量） | 记录本轮实际发了什么、命中了什么、花了多少 | 管得好吗 | 第八节：不可观测即不可优化 |
 
-```mermaid
-flowchart LR
-    A[调用边界<br>模型被调用前] --> B[注入<br>放什么]
-    B --> C[刷新<br>内容还对吗]
-    C --> D[淘汰<br>什么该走]
-    D --> E[度量<br>管得好吗]
-    E -->|调整下一轮注入策略| B
-    A -->|请求发出后| F[模型消费<br>只读不管理]
-```
+<figure class="diagram"><a href="/images/agent-design/context-02.webp"><img src="/images/agent-design/context-02.webp" width="1727" height="422" loading="lazy" decoding="async" alt="调用前依次注入、刷新、淘汰和度量，度量反馈到下轮注入。请求发出后由模型只读消费。"></a></figure>
 
 ### 3.4 管理者的三条边界
 
@@ -341,16 +325,7 @@ flowchart LR
 
 这是本文与编排篇的交汇点：**编排决定在哪里切，上下文工程决定切完之后每个窗口里装什么**。预防性分区是所有手段里唯一治本的——压缩治标，分区治本。
 
-```mermaid
-flowchart TD
-    A[上下文增长] --> B{接近预算阈值？}
-    B -->|否| C[继续执行]
-    B -->|是| D[压缩<br>总结替换历史]
-    D --> E[锚点重申<br>目标/约束/待办]
-    E --> C
-    F[事前：预防性分区<br>子 Agent 隔离 / 任务切分] -.降低增长率.-> A
-    G[日常：淘汰<br>工具结果截断 / 门控转存] -.减少常驻.-> A
-```
+<figure class="diagram"><a href="/images/agent-design/context-03.webp"><img src="/images/agent-design/context-03.webp" width="879" height="1277" loading="lazy" decoding="async" alt="7.3 预防性分区：从根上不进一个窗口"></a></figure>
 
 ### 实战印证：压缩全留痕
 
@@ -390,18 +365,7 @@ flowchart TD
 
 ## 九、一页速查
 
-```mermaid
-flowchart LR
-    A[上下文是什么<br>无状态 API·每轮全量重发] --> B[资源四属性<br>容量/成本/命中率/注意力衰减]
-    B --> C[没有管理：六病症<br>污染/超载/中间遗忘/过期/固化/竞争失控]
-    C --> D[谁来管：Harness<br>注入/刷新/淘汰/度量]
-    D --> E[管什么：七类资源<br>三重定价·指针优于全文]
-    E --> F[用什么管：三组机制<br>布局/按需加载/准入控制]
-    F --> G[溢出：硬溢出与软溢出<br>压缩必然有损]
-    G --> H[应对：压缩/淘汰/预防性分区<br>分区治本·压缩留痕]
-    H --> I[度量：快照/命中率/记账]
-    I -.调整下一轮注入策略.-> D
-```
+<figure class="diagram"><a href="/images/agent-design/context-04.webp"><img src="/images/agent-design/context-04.webp" width="4117" height="301" loading="lazy" decoding="async" alt="九、一页速查"></a></figure>
 
 - **是什么**：LLM API 无状态，每轮全量重发；System Prompt、工具定义、对话历史、当前输入共享同一 token 预算，成本随轮数平方级累计；
 - **资源属性**：容量有限、按 token 计价、有命中率、内容不过期（需显式管理）、注意力头尾强中段弱——最后两条决定了窗口管理比缓存管理多出"生命周期"与"布局"两个维度；

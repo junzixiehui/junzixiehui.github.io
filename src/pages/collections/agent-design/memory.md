@@ -74,15 +74,7 @@ next: memory-model
 
 ### 知识关联图
 
-```mermaid
-flowchart TB
-    O[06/07 日志篇<br>记录它做了什么] --> E[09 评测篇<br>判定做得怎么样]
-    E -->|产出：问题 / 偏好 / 教训| S[本文：经验沉淀<br>存哪里、怎么取、怎么注入]
-    S -->|下次执行前注入| W[01 上下文工程篇<br>唯一的消费现场：窗口]
-    W -->|命中率 / 引用数据回流| E
-    S -->|子系统内部建模| D[11 记忆模型领域设计篇]
-    S -.会话内的状态另有容器.- C[12 会话与状态篇]
-```
+<figure class="diagram"><a href="/images/agent-design/memory-01.webp"><img src="/images/agent-design/memory-01.webp" width="1181" height="818" loading="lazy" decoding="async" alt="知识关联图"></a></figure>
 
 整条链：**日志提供证据，评测产出信号，本文把信号变成下一次执行的起点，上下文工程决定起点以什么姿态进入窗口。**
 
@@ -152,23 +144,11 @@ flowchart TB
 
 接口联调经验属于第二类。解法只有一条路：**把它转成第三类——从上下文里蒸馏出来，写入外部持久存储，下次会话注入回去。** 本文剩下的全部篇幅，都在讲这条路怎么走。
 
-```mermaid
-flowchart LR
-    A[会话1：联调摸索成功] --> B[经验只存在于会话1的上下文]
-    B --> C[会话结束<br>上下文销毁]
-    C --> D[会话2：空白上下文]
-    D --> E[模型凭预训练知识猜测]
-    E --> F[反复试错<br>重复消耗]
-
-    A -.若中途写入持久层.-> G[规则文件 / 记忆 / 知识库 / 技能]
-    G -.会话2启动时注入.-> D
-
-    style G stroke-dasharray: 5 5
-```
+<figure class="diagram"><a href="/images/agent-design/memory-02.webp"><img src="/images/agent-design/memory-02.webp" width="2536" height="372" loading="lazy" decoding="async" alt="2.3 第三层：LLM 的知识来源只有三个"></a></figure>
 
 ### 2.4 关键推论
 
-> **LLM 天生没有沉淀能力，沉淀是纯工程问题。**
+> <strong class="reading-key">LLM 天生没有沉淀能力，沉淀是纯工程问题。</strong>
 
 谁负责在正确的时机把经验写出来、下次在正确的时机注入回去，谁就解决了会话失忆。这也回答了「为什么需要 Agent Harness」：模型本体只有 ICL，所有跨会话的「经验」都必须由外部系统负责存储和注入。CLAUDE.md 机制、Memory 系统、RAG 知识库、Skill 系统，全部是这个推论的工程化产物。【共识】
 
@@ -234,16 +214,7 @@ flowchart LR
 
 业界收敛出一个分层结构。给这五层找一条排序轴——**注入方式**：经验以什么形态进入下一次执行。沿这条轴，五层排成一条光谱：从「每次全文注入」到「调用即用、无需注入」，注入成本递减，覆盖面与能力密度递增。
 
-```mermaid
-flowchart LR
-    subgraph SPECTRUM["五层光谱：按注入方式排布，注入成本递减"]
-        direction LR
-        A["规则层<br>CLAUDE.md / AGENTS.md<br>每次会话全文注入"] --> B["记忆层<br>结构化条目<br>执行前命中注入"]
-        B --> C["知识层<br>RAG 知识库<br>按需语义检索注入"]
-        C --> D["技能层<br>SKILL.md<br>触发时渐进式披露"]
-        D --> E["基建层<br>MCP 工具 / 脚本<br>调用即用 · 无需注入"]
-    end
-```
+<figure class="diagram"><a href="/images/agent-design/memory-03.webp"><img src="/images/agent-design/memory-03.webp" width="2145" height="356" loading="lazy" decoding="async" alt="四、组件地图：五层光谱"></a></figure>
 
 逐层展开，每层按「机制 → 适合 → 业界实现 → 要点」过一遍。
 
@@ -312,18 +283,7 @@ flowchart LR
 
 遇到一条新经验时的判断流程：
 
-```mermaid
-flowchart TD
-    A[一条新经验] --> B{每次会话都必须遵守？}
-    B -->|是| C[规则层<br>AGENTS.md / CLAUDE.md]
-    B -->|否| D{是完整的操作流程？}
-    D -->|是| E[技能层<br>SKILL.md]
-    D -->|否| F{调用方式复杂且高频？}
-    F -->|是| G[基建层<br>封装为 MCP 工具 / 脚本]
-    F -->|否| H{是个人偏好 / 教训？}
-    H -->|是| I[记忆层<br>结构化条目 + tags]
-    H -->|否| J[知识层<br>RAG 检索]
-```
+<figure class="diagram"><a href="/images/agent-design/memory-04.webp"><img src="/images/agent-design/memory-04.webp" width="1286" height="2013" loading="lazy" decoding="async" alt="五、决策准则：该沉淀到哪一层"></a></figure>
 
 ### 5.1 场景对号入座
 
@@ -363,16 +323,7 @@ flowchart TD
 
 前五节解决「存与取」。真正的难点在**触发**：靠人记得去沉淀，永远覆盖不全。业界的收敛方向是把沉淀挂到评测闭环上：
 
-```mermaid
-flowchart LR
-    A[执行记录] --> B[评测<br>发现问题 / 偏好 / 教训]
-    B --> C[评测报告<br>建议：写入记忆 / 知识库 / 调整流程]
-    C --> D[用户决策<br>✅ 写入 / ❌ 忽略]
-    D --> E[写入对应层级]
-    E --> F[下次执行<br>检索命中注入]
-    F --> G[执行质量提升<br>闭环验证]
-    G --> A
-```
+<figure class="diagram"><a href="/images/agent-design/memory-05.webp"><img src="/images/agent-design/memory-05.webp" width="2407" height="282" loading="lazy" decoding="async" alt="六、工程闭环：从手动沉淀到自动闭环"></a></figure>
 
 ### 6.1 写入时机的三种策略
 
@@ -441,15 +392,7 @@ flowchart LR
 
 「学会」是上下文里的幻觉，会话一关就清零；「记住」是 Harness 的工程，涉及时机、提炼、存储、检索、治理五个环节的完整管线。你看到的每一条「Agent 记住了我」，背后都是这条管线在转；缺任何一环，Agent 就退回「永远的第一天」。模型侧的一切进步——更长的窗口、更好的微调——都替代不了这条管线，因为它们改的只是第二类知识（上下文内知识）的上限，替代不了第三类知识（检索注入知识）的存在本身。
 
-```mermaid
-flowchart LR
-    P[现象：会话失忆] --> Q[原理：权重冻结 + ICL + 上下文销毁]
-    Q --> R[核心：经验从会话生命周期解耦<br>五要素：时机 / 提炼 / 存储 / 检索 / 治理]
-    R --> S[组件：规则→记忆→知识→技能→工具<br>注入成本递减的光谱]
-    S --> T[决策：频率 × 强制性定层级<br>能升级就升级]
-    T --> U[闭环：执行→评测→决策→门控写入→对照验证]
-    U -.越用越聪明.-> P
-```
+<figure class="diagram"><a href="/images/agent-design/memory-06.webp"><img src="/images/agent-design/memory-06.webp" width="2778" height="336" loading="lazy" decoding="async" alt="观点钉子"></a></figure>
 
 ### 行动方向
 

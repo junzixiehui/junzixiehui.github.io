@@ -18,7 +18,7 @@ const root = `/collections/${collection}/`;
       : <a href={root}>阅读目录</a>}
   </header>
   <main>
-    <article>
+    <article class:list={{ 'agent-design': collection === 'agent-design' }}>
       <slot />
     </article>
     {frontmatter && (
@@ -44,6 +44,17 @@ const root = `/collections/${collection}/`;
   h2 { margin-top: 2.3rem; }
   a { color: #a9bcff; text-underline-offset: .2em; }
   img { display: block; max-width: 100%; height: auto; }
+  .agent-design strong { color: #fff8ed; font-weight: 750; }
+  .agent-design .reading-key { color: #ffaca8; }
+  .agent-design .diagram { margin: 1.75rem 0; }
+  .agent-design .diagram a { display: block; border-radius: .55rem; }
+  .agent-design .diagram img { border: 1px solid #414b5e; border-radius: .55rem; box-sizing: border-box; }
+  .agent-design .diagram a:focus-visible { outline: 2px solid #a9bcff; outline-offset: 4px; }
+  @media (max-width: 42rem) {
+    .agent-design .diagram { overflow-x: auto; }
+    .agent-design .diagram img { max-width: max(100%, 36rem); }
+    .agent-design .diagram a:focus-visible { outline-offset: -2px; }
+  }
   pre { overflow: auto; padding: 1rem; }
   table { display: block; overflow-x: auto; border-collapse: collapse; }
   th, td { padding: .35rem .75rem; border: 1px solid #424750; }

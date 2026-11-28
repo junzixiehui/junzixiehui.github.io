@@ -41,19 +41,7 @@ next: planning
 
 ### 与其他知识的关联
 
-```
-上下文工程 ──→ 决定 Agent「想什么」
-工具系统   ──→ 决定 Agent「能做什么」（姊妹篇一）
-Agent Loop ──→ 决定单个 Agent「怎么循环决策」
-     ▲
-     │   编排在这之上：决定「谁、何时、按什么顺序做」
-     ▼
-【编 排】──→ 把执行单元组织成系统：流转、数据、容错、门控
-     │
-可观测性（日志模型）──→ 记录编排流转的全过程
-评 测（姊妹篇二）──→ 判定编排设计得好不好
-记忆/自进化 ──→ 消费评测结论，反哺编排定义
-```
+<figure class="diagram"><a href="/images/agent-design/orchestration-01.webp"><img src="/images/agent-design/orchestration-01.webp" width="733" height="456" loading="lazy" decoding="async" alt="与其他知识的关联"></a></figure>
 
 四者关系：**工具决定能做什么，编排决定怎么组织着做，可观测性记录做了什么，评测判定做得好不好——评测的结论最终回流到编排定义，这是系统自进化的闭环。**
 
@@ -94,16 +82,7 @@ Agent Loop ──→ 决定单个 Agent「怎么循环决策」
 
 三者的配合关系：
 
-```mermaid
-flowchart TD
-    G[目标 Goal] --> P[规划 Planning<br/>认知层：产出计划]
-    P --> O[编排 Orchestration<br/>控制层：消费计划、驱动流转]
-    O -->|派发一个步骤| L[Agent Loop 执行循环<br/>执行层：多轮 思考→工具→观察]
-    L -->|产出/失败/需要决策| O
-    O -->|下一步走哪条边| O
-    O -->|计划失效需要重规划| P
-    O -->|产出物| OUT[流程终态：产物集合]
-```
+<figure class="diagram"><a href="/images/agent-design/orchestration-02.webp"><img src="/images/agent-design/orchestration-02.webp" width="1014" height="952" loading="lazy" decoding="async" alt="1.3 三层划界：规划 ≠ 编排 ≠ Agent Loop"></a></figure>
 
 关键关系：**规划产出计划，编排在运行时消费并执行计划**。规划可以只发生一次（Plan-and-Execute 模式），可以每步都重来（ReAct 模式），也可以由 LLM 在循环内持续维护（自主 Agent）；无论计划怎么来的，让计划变成真实流转的都是编排【本文综合】。规划作为认知行为的完整展开——六种模式、计划的生命周期、失败模式——见姊妹篇《Agent 规划》（合集对应篇目）。
 
@@ -128,20 +107,7 @@ Anthropic《Building Effective Agents》给出的划分，LangGraph 官方文档
 
 把自由度当作一根连续的轴，业界实践的模式可以排上去【本文综合，模式本身均出自 Anthropic / LangGraph】：
 
-```mermaid
-flowchart LR
-    A["① 纯代码流水线<br/>路径全部写死<br/>LLM 仅作为文本处理器"] --> B["② 工作流<br/>骨架预定义<br/>环节内 LLM 自主用工具"]
-    B --> C["③ 编排者动态路由<br/>Supervisor /<br/>Orchestrator-workers<br/>分支由 LLM 决定"]
-    C --> D["④ 全自主 Agent<br/>计划内化于循环<br/>路径完全模型说了算"]
-    style A fill:#d4d4d8
-    style B fill:#a1a1aa
-    style C fill:#71717a
-    style D fill:#3f3f46
-    style A color:#18181b
-    style B color:#18181b
-    style C color:#fafafa
-    style D color:#fafafa
-```
+<figure class="diagram"><a href="/images/agent-design/orchestration-03.webp"><img src="/images/agent-design/orchestration-03.webp" width="1631" height="279" loading="lazy" decoding="async" alt="2.2 光谱：从全固定到全自主"></a></figure>
 
 | 光谱位置 | 控制权归属 | 典型形态 | 适用场景 | 代价 |
 |---------|-----------|---------|---------|------|
@@ -266,7 +232,7 @@ Anthropic 从生产实践中提炼的五种工作流模式，LangGraph 官方文
 | 是否需要专门配置 | 一套 prompt + 工具集足够 | 需要专门的 prompt、工具集甚至模型 |
 | 并行形态 | 同轮并行调几个工具 | 多路探索各自独立窗口、互不干扰 |
 
-核心一句话：**子 Agent 的本质是上下文隔离**——把一段会在自己的窗口里反复膨胀的探索过程关进笼子，只把压缩后的结论放回主 Agent。不为隔离，何必拆 Agent。
+核心一句话：<strong class="reading-key">子 Agent 的本质是上下文隔离</strong>——把一段会在自己的窗口里反复膨胀的探索过程关进笼子，只把压缩后的结论放回主 Agent。不为隔离，何必拆 Agent。
 
 与之配套的一组易混概念也顺便钉死【单源：LangChain】：**监督者（Supervisor）不是路由器（Router）**。路由器是一次性的分类步骤——判完就走、不记会话；监督者是完整 Agent——跨轮次维持对话上下文，动态决定接下来叫谁。前者是三通阀门，后者是调度员。
 
@@ -274,25 +240,7 @@ Anthropic 从生产实践中提炼的五种工作流模式，LangGraph 官方文
 
 多 Agent 怎么连，业界收敛出三种拓扑：
 
-```mermaid
-flowchart LR
-    subgraph 星型["监督者 Supervisor：中央集权"]
-        M1[主 Agent] --> W1[子 Agent A]
-        M1 --> W2[子 Agent B]
-        M1 --> W3[子 Agent C]
-    end
-    subgraph 树型["层级团队：嵌套监督"]
-        T1[顶层主 Agent] --> T2[中层 Agent 甲]
-        T1 --> T3[中层 Agent 乙]
-        T2 --> T4[叶 Agent]
-        T3 --> T5[叶 Agent]
-    end
-    subgraph 网型["对等网络 Swarm：无中央"]
-        N1[Agent A] <--> N2[Agent B]
-        N2 <--> N3[Agent C]
-        N1 <--> N3
-    end
-```
+<figure class="diagram"><a href="/images/agent-design/orchestration-04.webp"><img src="/images/agent-design/orchestration-04.webp" width="910" height="1627" loading="lazy" decoding="async" alt="4.2.2 拓扑形态：中央集权、层级团队、对等网络"></a></figure>
 
 | 拓扑 | 控制权 | 通信路径 | 适用 | 主要代价 |
 |------|--------|---------|------|---------|
@@ -378,13 +326,7 @@ flowchart LR
 
 这四个形态排成一条演进线，每一代都在回答同一个问题："**规划与执行的耦合度放到多松**"：
 
-```mermaid
-flowchart LR
-    R[ReAct<br/>每步重新规划<br/>耦合最紧] --> PE[Plan-and-Execute<br/>一次规划+执行后重规划]
-    PE --> W[ReWOO<br/>一次规划,变量引用解耦]
-    W --> C[LLMCompiler<br/>规划流式输出 DAG<br/>依赖就绪即并行]
-    R -.每代都在降低.-> S[规划与执行的耦合度]
-```
+<figure class="diagram"><a href="/images/agent-design/orchestration-05.webp"><img src="/images/agent-design/orchestration-05.webp" width="1657" height="353" loading="lazy" decoding="async" alt="4.3 规划型 Agent：ReAct 家族与 Plan-and-Execute 家族"></a></figure>
 
 ### 4.4 模式选择速查
 
@@ -466,19 +408,7 @@ Anthropic 多 Agent 文章同样把"带可观测性与测试用例的快速迭�
 
 ### 6.3 闭环全图
 
-```mermaid
-flowchart TD
-    D[编排定义<br/>工作流/环节/门控] --> E[执行 Run]
-    E --> L[执行记录<br/>trace / 产物 / 门控事件]
-    L --> V[评测<br/>完成度/效率/质量/介入频率]
-    V --> R[评测报告<br/>问题定位与建议]
-    R --> M[用户决策]
-    M -->|写入记忆| M1[记忆系统<br/>偏好/约束/教训]
-    M -->|写入知识库| M2[知识库<br/>领域事实/方案]
-    M -->|调整编排| D
-    M -->|忽略| X[仅记录]
-    D -.下次执行检索命中.-> E
-```
+<figure class="diagram"><a href="/images/agent-design/orchestration-06.webp"><img src="/images/agent-design/orchestration-06.webp" width="865" height="1321" loading="lazy" decoding="async" alt="6.3 闭环全图"></a></figure>
 
 这张图的关键在两条回流：**评测 → 编排定义**（结构层进化：环节怎么切、门控怎么放）与**评测 → 记忆/知识 → 上下文注入**（语义层进化：下次执行时 Agent 带着教训跑）。前者改的是流程的骨架，后者改的是流程里流动的知识，两层叠加才是完整的自进化。
 
@@ -494,23 +424,7 @@ flowchart TD
 
 ## 八、收束：全景图
 
-```mermaid
-flowchart TD
-    subgraph 层次["四层结构"]
-        C[上下文工程<br/>想什么] --> T[工具系统<br/>能做什么]
-        T --> AL[Agent Loop<br/>怎么循环决策]
-        AL --> OR[编排层<br/>怎么组织成系统]
-    end
-    OR --> G1["拓扑 Topology<br/>线性/DAG/状态机/动态路由"]
-    OR --> G2["状态 State<br/>流程状态/数据流/上下文传递/检查点"]
-    OR --> G3["控制 Control<br/>路由/并行汇合/容错/门控"]
-    G3 --> SP[自由度光谱<br/>纯流水线→工作流→编排者路由→全自主]
-    SP --> GA[门控 Gate<br/>输入型/审批型<br/>人的介入点]
-    OR --> EV[执行记录]
-    EV --> E[评测]
-    E -->|结构层进化：改编排定义| OR
-    E -->|语义层进化：写入记忆/知识| C
-```
+<figure class="diagram"><a href="/images/agent-design/orchestration-07.webp"><img src="/images/agent-design/orchestration-07.webp" width="2137" height="1491" loading="lazy" decoding="async" alt="八、收束：全景图"></a></figure>
 
 编排的全部心法浓缩成四句话：
 
