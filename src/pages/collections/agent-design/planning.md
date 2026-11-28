@@ -13,7 +13,7 @@ next: observability
 >
 > 这是一篇面向所有 Agent 系统的规划方法论指南：不绑定任何框架、任何语言、任何产品。无论你在做编码 Agent、研究 Agent 还是工作流平台，只要你需要回答"任务怎么分解、每步怎么决策、偏离怎么修正"，这篇文章都适用。
 >
-> 它与《Agent 编排》是姊妹篇：**规划在认知层产出计划，编排在控制层消费计划**。编排篇（合集对应篇目）讲计划怎么变成流程流转，本文讲计划本身从哪来、长什么样、什么时候该被推翻。
+> 它与《Agent 编排》是姊妹篇：<strong class="reading-key">规划在认知层产出计划，编排在控制层消费计划</strong>。编排篇（合集对应篇目）讲计划怎么变成流程流转，本文讲计划本身从哪来、长什么样、什么时候该被推翻。
 >
 > ### 本文的置信度标注约定
 >
@@ -81,17 +81,7 @@ next: observability
 
 ### 与其他知识的关联
 
-```mermaid
-flowchart LR
-    CE[上下文工程<br>决定 Agent 想什么] --> PL
-    PL[规划 Planning<br>本文：分解 / 决策 / 修正] --> OR[编排<br>消费计划、驱动流转<br>姊妹篇]
-    T[工具系统<br>决定每步能调什么] --> PL
-    OR --> AL[Agent Loop<br>循环执行]
-    AL -->|产出与失败信号| PL
-    PL -->|计划是短期记忆| M[记忆系统]
-    OB[可观测性] -.记录计划与轨迹.-> E[评测]
-    E -.按失败模式检测规划质量.-> PL
-```
+<figure class="diagram"><a href="/images/agent-design/planning-01.webp"><img src="/images/agent-design/planning-01.webp" width="2350" height="502" loading="lazy" decoding="async" alt="与其他知识的关联"></a></figure>
 
 四组关系：**上下文决定规划器能看多远，工具决定每步能做什么，记忆负责让计划活过上下文截断，评测按规划的失败模式检测它做得好不好——评测结论回流成新的规划约束，这是系统自进化闭环的上游一环。**
 
@@ -356,20 +346,7 @@ Reflexion 的结构值得单独记住，因为它是"评测闭环 + 记忆沉淀
 
 ### 观点钉子
 
-```mermaid
-flowchart TD
-    G[目标] --> DECOMPOSE[分解<br>显式列表 / DAG / 隐式]
-    DECOMPOSE --> DECIDE[决策<br>单路径 / 多分支搜索 / 派发]
-    DECIDE --> EXEC[执行<br>Agent Loop / Worker]
-    EXEC --> SIGNAL{信号}
-    SIGNAL -->|验证通过| DONE[完成]
-    SIGNAL -->|失败 / 偏离 / 检查点| FIX[修正<br>重规划 / 反思 / 人工门控]
-    FIX --> DECOMPOSE
-    DECOMPOSE -.计划落长命存储.-> MEM[(记忆 / 文件 / 数据库)]
-    EXEC -.执行轨迹.-> TRACE[(观测日志)]
-    TRACE -.失败模式检测.-> EVAL[评测]
-    EVAL -.约束回流.-> DECOMPOSE
-```
+<figure class="diagram"><a href="/images/agent-design/planning-02.webp"><img src="/images/agent-design/planning-02.webp" width="1130" height="1197" loading="lazy" decoding="async" alt="观点钉子"></a></figure>
 
 规划的全部心法浓缩成四句话：
 

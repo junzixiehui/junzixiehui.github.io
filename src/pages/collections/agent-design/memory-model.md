@@ -62,7 +62,7 @@ next: memory-hindsight
 6. **闭环必须** —— 投放可度量、反馈可回流、归因链完整（I5）。
 7. **业务主数据不进记忆** —— 任务状态查权威系统；记忆不是业务库的替代品，反之亦然。
 8. **记忆不携带越权指令** —— 程序记忆是建议不是命令；任何权限变更暗示走 Proposal 转交对应领域（I11）。
-9. **权限与有效性是硬约束** —— 读路径先过滤后排序，高分不可越 scope、不可用过期（I12）。
+9. <strong class="reading-key">权限与有效性是硬约束</strong> —— 读路径先过滤后排序，高分不可越 scope、不可用过期（I12）。
 
 ---
 
@@ -72,14 +72,7 @@ next: memory-hindsight
 
 本例在数据结构上先区分经历与认知，再分别管理事实和可复用经验。两条通道共享 Event 起点，各自维护证据和状态。
 
-```text
-事实通道（维护认知——世界是什么样）
-  RawEvent 原事件 ──提炼──▶ Claim 原子断言 ──派生──▶ Observation 观察 ──固化──▶ MentalModel 心智模型
-
-经验通道（积累经验——事情怎么做）
-  RawEvent 原事件 ──组织──▶ Episode 任务级经验 ──归纳──▶ Policy 策略 ──毕业──▶ Skill 可复用做法（环节库）
-                              └─ Trace 轨迹 / Reward 反馈：成功、失败和代价都有可复盘的信号
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-01.webp"><img src="/images/agent-design/memory-model-01.webp" width="1406" height="276" loading="lazy" decoding="async" alt="通用设计说明"></a></figure>
 
 | 通道 | 回答的问题 | 演化规则 | 终点 |
 |---|---|---|---|
@@ -117,19 +110,7 @@ next: memory-hindsight
 
 ### 2.2 领域实体（13 个，按双通道分组）
 
-```text
-【事实通道】—— 维护认知
-  RawEvent 原事件 → Claim 原子断言 → Observation 观察 → MentalModel 心智模型
-
-【经验通道】—— 积累经验
-  Episode 情景（内嵌 Trace 值对象序列）→ Policy 策略 ──毕业──▶ Skill（环节库，跨域出口）
-
-【骨架实体】—— 怎么连接和定位
-  Entity 规范实体 · Relation 记忆关系 · EvidenceLink 证据链
-
-【运营实体】—— 怎么运转和治理
-  Exposure 投放 · Feedback 反馈 · Proposal 提案 · GovernanceRecord 治理记录
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-02.webp"><img src="/images/agent-design/memory-model-02.webp" width="1172" height="456" loading="lazy" decoding="async" alt="2.2 领域实体（13 个，按双通道分组）"></a></figure>
 
 > RawEvent 是双通道共享的起点，归属事实通道侧维护（不可变），经验通道通过坐标引用它。
 
@@ -391,23 +372,13 @@ Observation 失效是**一步**（源撤即 stale），MentalModel 失效是**�
 
 **③ 试用期的三条出路**：
 
-```text
-probationary ──持续成功──▶ stable ──support≥3 且过 G3──▶ graduated（毕业）
-                                │                        └ sedimented_skill_id → 环节库 Skill，退出注入
-                                └──连续失败 ≥K──▶ demoted（自动降级，退出注入，留档可查）
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-03.webp"><img src="/images/agent-design/memory-model-03.webp" width="1463" height="167" loading="lazy" decoding="async" alt="3.7 Policy 策略 —— 带统计信用的&quot;怎么做&quot;（经验通道核心）"></a></figure>
 
 降级示例：设计系统迁移导致类名规则变化，P1 连续 3 次把 Agent 带偏 → `consecutive_failures ≥ K` → 自动 demoted——**经验的淘汰由反馈驱动**，与事实通道"由证据纠正"形成对照。
 
 **④ 与 Episode 的喂养关系**（两者分属两通道、不可合并的原因）：
 
-```text
-Episode（4 段，含 reward）──归纳──▶ Policy P1
-                                      │
-        未来执行"新组件任务" ◀──注入（建议）──┘
-                    │
-              产生新 Episode（成功/失败）──回流──▶ 更新 P1 的 support / success / failure
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-04.webp"><img src="/images/agent-design/memory-model-04.webp" width="1238" height="239" loading="lazy" decoding="async" alt="3.7 Policy 策略 —— 带统计信用的&quot;怎么做&quot;（经验通道核心）"></a></figure>
 
 Policy 的统计信用永远以 **Episode 为分母**——说"这个做法成功率 75%"必须以真实经历计数。
 
@@ -618,34 +589,7 @@ RawEvent 幂等与精确去重的依据（写路径三层去重的第一层：�
 
 ### 5.1 ER 总图
 
-```text
-                         ┌──────────────┐
-                         │   RawEvent   │  不可变证据底座（双通道共享起点）
-                         └──────┬───────┘
-              ┌─────────────────┴──────────────────┐
-              ▼ 事实通道（维护认知）                  ▼ 经验通道（积累经验）
-       ┌────────────┐                        ┌────────────┐
-       │    Claim   │                        │  Episode   │
-       │ （原子断言）│                        │  + Trace[] │
-       └─────┬──────┘                        └─────┬──────┘
-             │ ≥2 条派生（Worker 自动）               │ 多段归纳（统计信用）
-             ▼                                         ▼
-       ┌─────────────┐                            ┌────────────┐  毕业（G3 门）
-       │ Observation │                            │   Policy   │ ──────────▶ Skill（环节库）
-       └──────┬──────┘                            └────────────┘  graduated 退出注入
-              │ ≥3 跨≥2 源 + G3 门
-              ▼
-       ┌─────────────┐
-       │ MentalModel │  实体稳定画像（用户画像落点，System Prompt 顶层）
-       └─────────────┘
-
-  Entity ◀──subject（主语坐标系）── Claim / Observation / MentalModel / Episode / Policy
-  Relation 六型：内容实体间 N:M（SUPPORTS / CONTRADICTS / ABOUT / SUMMARIZES / FOLLOWS / REPLACED_BY）
-  EvidenceLink：Claim / Observation / MentalModel / Policy ◀── RawEvent / Claim / Observation / Episode（层级不可跳）
-  版本链：Claim ──supersedes──▶ Claim（单链无环，旧值退出当前召回、保留历史审计）
-  闭环链：MemoryEntry ──Exposure──▶ Run ──Feedback──▶ usefulness ──回流──▶ 排序 / strength / 保留期
-  治理链：Proposal（八型, CAS）──审批──▶ 状态迁移 + GovernanceRecord（append-only 账本）
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-05.webp"><img src="/images/agent-design/memory-model-05.webp" width="1658" height="997" loading="lazy" decoding="async" alt="5.1 ER 总图"></a></figure>
 
 ### 5.2 关系一览表
 
@@ -712,24 +656,7 @@ RawEvent 幂等与精确去重的依据（写路径三层去重的第一层：�
 
 记忆的整洁靠"睡眠"——后台 Worker 扮演认知科学里的睡眠巩固：白天（读写时）快速记录，后台异步完成去重收敛、冲突归并、派生维护、TTL 清理，**不阻塞在线读写**。
 
-```text
-        ┌────────── 写路径环（出生）──────────┐
-        │ 采集→提炼→准入→归一→去重→冲突→定案   │
-        └───────────────┬───────────────────┘
-                        ▼
-        ┌────────── 读路径环（服务）──────────┐
-        │ 意图→召回→过滤→排序→组装→投递       │
-        └───────────────┬───────────────────┘
-                        ▼
-        ┌────────── 反馈环（验证）────────────┐
-        │ 投递→使用→收集→聚合 usefulness→回流 │
-        └───────────────┬───────────────────┘
-                        ▼
-        ┌────────── 维护环（衰老与死亡）───────┐
-        │ 衰减→过期→归档→派生→固化→毕业→遗忘  │
-        └─────────────────────────────────────┘
-  人类只在五门出现：G1 提升 G2 冲突 G3 固化 G4 遗忘 G5 修正
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-06.webp"><img src="/images/agent-design/memory-model-06.webp" width="795" height="635" loading="lazy" decoding="async" alt="7.0 总览"></a></figure>
 
 ### 7.1 写路径环（出生）
 
@@ -762,12 +689,7 @@ RawEvent 幂等与精确去重的依据（写路径三层去重的第一层：�
 
 ### 7.3 反馈环（验证）
 
-```text
-投递（Exposure.injected 置位）→ Agent 使用（how_used: cited/ignored/contradicted）
-→ 收集 helpful / task_outcome → 聚合 usefulness
-→ 回写三处：排序权重↑ / strength↑ / 保留期延长
-→ 反馈暗示记忆有误？→ 生成修正提案 → G5 门 → 走写路径，不直接改内容
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-07.webp"><img src="/images/agent-design/memory-model-07.webp" width="1159" height="203" loading="lazy" decoding="async" alt="7.3 反馈环（验证）"></a></figure>
 
 ### 7.4 维护环（衰老与死亡，后台 Worker 异步并行）
 
@@ -794,17 +716,7 @@ RawEvent 幂等与精确去重的依据（写路径三层去重的第一层：�
 
 ### 7.6 状态机汇总
 
-```text
-Claim:       candidate → canary → active → {superseded | disputed | retracted | expired | archived}
-                          ↑ (G1 双通道: direct_user 自动 / 推断人工)
-Observation: active ⇄ stale          （Worker 自动生成、自动失效，无门）
-MentalModel: active ⇄ stale → rebuilding   （撤源级联失效；重建不足量降级为 Proposal）
-Policy:      candidate → probationary → stable → {demoted | graduated}
-Episode:     open → {succeeded | failed | aborted}   （终态不可逆，历史不可改写）
-Proposal:    open → {manual_required} → {resolved | dismissed}   （终态理由不可变）
-Entity:      active → merged
-RawEvent:    无状态机（不可变）· 仅 Tombstone 标记
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-08.webp"><img src="/images/agent-design/memory-model-08.webp" width="1445" height="383" loading="lazy" decoding="async" alt="7.6 状态机汇总"></a></figure>
 
 ---
 
@@ -816,18 +728,7 @@ RawEvent:    无状态机（不可变）· 仅 Tombstone 标记
 
 上面的串例是"形成期"（记忆从无到有）。系统成熟后，一次普通执行中四实体同时在场、各司其职——以 12 月某次"写新组件"执行为例（此时 M1 画像已重建生效、P1 已 stable）：
 
-```text
-执行开始
-  ← 注入 M1（画像）："简洁主义工程师……"        ← System Prompt 顶层，来自 MentalModel
-  ← 注入 P1（建议）："复用满足交互契约的目录筛选组件" ← 按需检索，来自 Policy
-执行中
-  47 步动作全部落入 EP7.traces[]                 ← Episode 正在录制
-执行结束（成功，reward 0.9）
-  提炼出 C30"组件复用优先于新建"                  ← Claim 沉淀，EP7.linked_claim_ids += C30
-  P1: support 4→5, success_count 3→4             ← 统计信用回流（反馈环）
-三天后
-  C30 与既有 C13/C15 聚合 → Worker 派生 O9"组件复用已成默认工作习惯"   ← Observation 更新（维护环）
-```
+<figure class="diagram"><a href="/images/agent-design/memory-model-09.webp"><img src="/images/agent-design/memory-model-09.webp" width="1321" height="420" loading="lazy" decoding="async" alt="8.1 闭环稳态：同一次执行，四内容实体各记什么"></a></figure>
 
 同一次执行为四条路径提供可关联的证据：开始时注入，结束后提炼和反馈，后台任务随后更新派生记录。维护环可以异步运行。
 

@@ -82,16 +82,7 @@ next: knowledge
 
 ### 知识关联图
 
-```mermaid
-flowchart TD
-    ORC[编排篇<br/>设计期：流程结构怎么定义] -->|深入篇| COL[协作（本篇）<br/>运行期：Agent 之间怎么配合]
-    SES[会话与状态篇<br/>单个 Agent 的状态容器] -->|容器与容器之间| COL
-    CE[上下文工程篇<br/>单窗口的经营] -.交接的对象是上下文.-> COL
-    TOOL[工具篇<br/>单个 Agent 的动作] -.Agent-as-Tool 复用工具协议.-> COL
-    COL --> LOG[日志模型篇<br/>协作过程要留痕]
-    COL --> EVAL[评测篇<br/>协作质量要判定]
-    COL --> MEM[记忆篇<br/>跨协作的经验沉淀]
-```
+<figure class="diagram"><a href="/images/agent-design/collaboration-01.webp"><img src="/images/agent-design/collaboration-01.webp" width="1511" height="676" loading="lazy" decoding="async" alt="知识关联图"></a></figure>
 
 四层关系：**编排定义结构，协作运行关系，会话保管每个参与者的状态，评测判定这场协作办得好不好。**
 
@@ -133,24 +124,7 @@ flowchart TD
 
 把业界实践和经典 MAS 理论放在一起，协作形态收敛成八种。先看全景，再逐个讲：
 
-```mermaid
-flowchart TD
-    subgraph hier["有指挥：控制权集中"]
-        direction TB
-        D1["① 父子委托<br/>主派子、子交卷、主汇总"]
-        D2["② 串行流水<br/>固定顺序，产出逐环节传递"]
-        D3["③ 表决<br/>同一任务多路跑，取共识"]
-        D4["④ 辩论<br/>互相反驳，多轮收敛"]
-    end
-    subgraph peer["无指挥：控制权分散"]
-        direction TB
-        P1["⑤ 接力 Handoff<br/>控制权逐棒移交"]
-        P2["⑥ 黑板 Blackboard<br/>共享状态，各自取用"]
-        P3["⑦ 竞标 Contract Net<br/>招标-投标-签合同"]
-        P4["⑧ 动态组队<br/>运行时按任务找人"]
-    end
-    hier ==>|"去掉中央指挥"| peer
-```
+<figure class="diagram"><a href="/images/agent-design/collaboration-02.webp"><img src="/images/agent-design/collaboration-02.webp" width="1739" height="617" loading="lazy" decoding="async" alt="1.3 八种协作形态：一张全景图"></a></figure>
 
 每个形态按四问过一遍：
 
@@ -217,7 +191,7 @@ flowchart TD
 | 竞标 | 市场机制 | 临时 | 任务分配、资源调度 | 招标开销、投标准确性 |
 | 动态组队 | 发起者弱集中 | 临时 | 开放式任务市场 | 互不了解，协议成本高 |
 
-选型的心法一句话：**先问有没有指挥，再问团队是常设的还是临时拼的**。有指挥、任务可拆——父子委托或串行流水；有指挥、同题要置信——表决；无指挥、专家接力——Handoff；无指挥、共写一物——黑板。拿不准时从有指挥的开始：指挥权拿掉容易（监督者退化为工具调用），凭空加上难【本文综合】。
+选型的心法一句话：<strong class="reading-key">先问有没有指挥，再问团队是常设的还是临时拼的</strong>。有指挥、任务可拆——父子委托或串行流水；有指挥、同题要置信——表决；无指挥、专家接力——Handoff；无指挥、共写一物——黑板。拿不准时从有指挥的开始：指挥权拿掉容易（监督者退化为工具调用），凭空加上难【本文综合】。
 
 一条值得记住的演进线：这八种形态里，五种（黑板、竞标、对等协作的思想）在上世纪 80 年代的经典 MAS 里就有了，LLM 时代真正的增量是两件事——**窗口隔离带来的压缩收益**（子 Agent 的价值根基）和**标准化协议带来的互操作**（A2A 让陌生 Agent 之间第一次有了通用语言）。经典理论管「怎么组织」，LLM 工程管「上下文和 token 怎么活下去」——后面几章全在这两件事上打转。
 
@@ -307,16 +281,7 @@ Task 的生命周期设计尤其值得抄：任务要么到达**终态**（compl
 
 A2A 官方文档给自己的定位划得很干净：MCP 管 Agent 与工具之间的通信，A2A 管 Agent 与 Agent 之间的通信，两者互补；A2A 明确声明自己**不规定**一个 Agent 怎么调用自己的子 Agent 和工具——那是框架原生原语或 MCP 的地盘【单源：A2A】。两条路各管一段，拼起来正好是完整图景：
 
-```mermaid
-flowchart LR
-    subgraph same["同一进程内"]
-        A1[主 Agent] -->|"工具调用<br/>（Agent-as-Tool）"| A2[子 Agent]
-    end
-    subgraph cross["跨进程、跨组织"]
-        B1[Agent 甲] -->|"A2A：发现、委托、交付<br/>（HTTP + JSON-RPC）"| B2[Agent 乙]
-        B2 -->|"MCP：连接工具与数据"| T[工具 / 数据源]
-    end
-```
+<figure class="diagram"><a href="/images/agent-design/collaboration-03.webp"><img src="/images/agent-design/collaboration-03.webp" width="423" height="1223" loading="lazy" decoding="async" alt="2.3 标准化：Agent-as-Tool 与 A2A 两条路"></a></figure>
 
 A2A 还有一个容易被低估的设计：**黑盒协作**。协作双方不共享内部记忆、工具和逻辑，只通过协议消息交往——这既是安全边界（保护各自的内部实现和知识产权），也是上下文边界（谁也不用背对方的包袱）。平级协作能成立的前提，恰恰是双方都只需要知道对方的「名片」和「合同」，不需要知道对方肚子里的东西。
 
@@ -400,28 +365,7 @@ LangChain 给出的异步标准接口是三个工具【单源：LangChain】：
 
 A2A 在跨端点场景给出了同构的三种交互机制【单源：A2A】：**轮询**（客户端定期问状态）、**SSE 流式**（一条打开的 HTTP 连接上实时收增量结果）、**Webhook 推送**（服务端在重要节点回调客户端提供的回调地址，适合超长任务和断连客户端）。三档按「客户端等多久的耐心」排布，与三工具模式一一呼应——启动/查询/取回的三工具，加上推送通道，就是异步协作的完整接口面。
 
-```mermaid
-sequenceDiagram
-    participant U as 用户
-    participant M as 主 Agent
-    participant J as 后台任务系统
-    participant S as 子 Agent
-    U->>M: 审阅这份并购合同
-    M->>J: start_job(法务审阅, 任务书)
-    J->>S: 启动执行
-    J-->>M: job_id: 示例任务标识
-    M-->>U: 已开始审阅（示例任务标识），你可以继续聊
-    U->>M: 进展怎么样了？
-    M->>J: check_status(示例任务标识)
-    J-->>M: running
-    M-->>U: 还在审阅（150 页合同）
-    Note over S: 审阅完成
-    J-->>U: 完成通知（点击触发下一条消息）
-    U->>M: 汇总 示例任务标识 的结果
-    M->>J: get_result(示例任务标识)
-    J-->>M: 审阅结论与风险清单
-    M-->>U: 结论摘要 + 三条风险
-```
+<figure class="diagram"><a href="/images/agent-design/collaboration-04.webp"><img src="/images/agent-design/collaboration-04.webp" width="524" height="471" loading="lazy" decoding="async" alt="4.2 异步的标准解法：三工具模式"></a></figure>
 
 ### 4.3 等人怎么办：中断的层层穿透
 
@@ -588,11 +532,7 @@ Anthropic 的边界结论原文值得放在这里收束：「LLM Agent 目前还
 
 五种失效对应的防护设施，按生效时机分三层布防【本文综合】：
 
-```mermaid
-flowchart LR
-    S["静态层（设计期）<br/>拓扑无环检查<br/>嵌套深度上限<br/>并发数上限"] --> R["运行时层（每一轮）<br/>迭代计数与回边上限<br/>乒乓检测（重复状态）<br/>通信频率限制"]
-    R --> F["收口层（终局）<br/>终态集合 + 超时<br/>错误码化失败<br/>崩溃恢复续跑"]
-```
+<figure class="diagram"><a href="/images/agent-design/collaboration-05.webp"><img src="/images/agent-design/collaboration-05.webp" width="1107" height="279" loading="lazy" decoding="async" alt="7.2 防护的三个层次"></a></figure>
 
 1. **静态层**：协作拓扑在定义期就做有环检测（串行流水和树型委托天然无环，接力和平级网络要做图检查）；嵌套深度设上限（子 Agent 再派子 Agent 允许多深）；并发子 Agent 数设上限（Claude Code 有显式的并发限制【单源】）；
 2. **运行时层**：每一轮都有人在数数——迭代计数、重复状态检测、频率限制；
@@ -652,13 +592,7 @@ flowchart LR
 
 ### 观点钉子
 
-```mermaid
-flowchart TD
-    C1["关系：有指挥还是无指挥<br/>常设还是临时"] --> CORE["协作的全部秘密：<br/>窗口隔离 + 压缩交接"]
-    C2["通信：契约化<br/>签单-交单，中转默认"] --> CORE
-    C3["经济：15 倍是结构价<br/>力度/分层/并行/最小化"] --> CORE
-    C4["防护：数数 + 错误码<br/>失控后的行为可设计"] --> CORE
-```
+<figure class="diagram"><a href="/images/agent-design/collaboration-06.webp"><img src="/images/agent-design/collaboration-06.webp" width="1596" height="384" loading="lazy" decoding="async" alt="观点钉子"></a></figure>
 
 四句心法：
 

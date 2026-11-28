@@ -19,9 +19,7 @@ next: testability
 
 Agent 系统完全不同。一次执行的真实过程是：
 
-```
-用户输入 → LLM 思考 → 调工具 → 看结果 → 再思考 → 再调工具 → … → 输出
-```
+<figure class="diagram"><a href="/images/agent-design/trace-example-01.webp"><img src="/images/agent-design/trace-example-01.webp" width="911" height="95" loading="lazy" decoding="async" alt="一、为什么 Agent 系统的可观测性是个难题"></a></figure>
 
 这里有三个传统日志模型覆盖不了的要素：
 
@@ -38,7 +36,7 @@ Agent 系统完全不同。一次执行的真实过程是：
 | 3 | **Step 借用通用事件表** | 与业务事件混表，靠 event 字段区分，线上已出现"幽灵 Step"（工具名为空、内容只剩"调用 "两字） |
 | 4 | **证据链断裂** | 上下文注入无快照、压缩后原文丢失、toolOutput 原样落库（`.env`、token 会泄进数据库） |
 
-一句话总结：**不是日志不够多，是日志的"结构"回答不了 debug 时真正要问的问题。**
+一句话总结：<strong class="reading-key">不是日志不够多，是日志的"结构"回答不了 debug 时真正要问的问题。</strong>
 
 ---
 
@@ -48,25 +46,7 @@ Agent 系统完全不同。一次执行的真实过程是：
 
 假设你对 Agent 说："帮我优化这个页面的加载速度"。这场协作可能是：
 
-```
-📦 Session「优化页面加载速度」—— 一场目标级协作
-│
-├── 📄 Trace #1（trigger: user_input）
-│   你："帮我优化这个页面的加载速度"
-│   AI 思考 → 分析代码 → 输出方案
-│   └── 🔄 Turn 1
-│       └── 🔹 think / tool_call(ls) / tool_call(read) / think
-│
-├── 📄 Trace #2（trigger: gate_answer）
-│   AI 反问："优化方向偏好视觉体验还是首屏指标？"（ask_user 门控）
-│   你回答："首屏指标优先"
-│   └── 🔄 Turn 2
-│       └── 🔹 user_answer / tool_call(edit) / tool_call(bash)
-│
-└── 📄 Trace #3（trigger: rephrase）—— 输出格式校验失败，注入重试指令
-    └── 🔄 Turn 3
-        └── 🔹 think（直接产出合规 JSON）
-```
+<figure class="diagram"><a href="/images/agent-design/trace-example-02.webp"><img src="/images/agent-design/trace-example-02.webp" width="945" height="671" loading="lazy" decoding="async" alt="2.1 一个例子讲清四层"></a></figure>
 
 四层的边界定义：
 

@@ -67,16 +67,7 @@ previous: collaboration
 
 ### 知识关联图
 
-```mermaid
-flowchart LR
-    E[日志与评测<br/>发现知识缺口] --> K[知识库<br/>生产、治理、检索]
-    M[记忆篇<br/>偏好与经验] --> C[上下文工程篇<br/>分配窗口预算]
-    K -->|筛选出片段| C
-    C --> A[Agent 循环<br/>使用知识执行任务]
-    A -->|引用、失败、纠正| E
-    P[权限篇<br/>使用者可见范围] --> K
-    T[工具篇<br/>技能与工具封装] -.知识可升级为技能/工具.-> K
-```
+<figure class="diagram"><a href="/images/agent-design/knowledge-01.webp"><img src="/images/agent-design/knowledge-01.webp" width="1810" height="604" loading="lazy" decoding="async" alt="知识关联图"></a></figure>
 
 本文的关键术语先摆在一起，后文首次使用时再解释具体工作方式：
 
@@ -133,7 +124,7 @@ flowchart LR
 
 这里有一条容易忽略的边界：**存储位置不决定资料的真实性**。向量索引方便检索，系统当前状态仍以有权限的原始业务系统为准。
 
-> 通用示例：例如，回答产品规则时优先找当前生效版本，再查历史版本解释变化。证据冲突时明确适用条件，必要时由负责人确认。
+> 通用示例：例如，回答产品规则时优先找当前生效版本，再查历史版本解释变化。<strong class="reading-key">证据冲突时明确适用条件，必要时由负责人确认。</strong>
 
 ## 二、知识库与它的邻居：规则、记忆、技能、工具的边界
 
@@ -141,17 +132,7 @@ flowchart LR
 
 以文档审阅为例：规则文件规定输出格式，记忆保存用户偏好，知识库提供带版本的审阅标准，技能组织审阅步骤，工具负责读取指定版本。五者的生效方式和治理成本不同。
 
-```mermaid
-flowchart LR
-    subgraph SPECTRUM["五层光谱：按注入方式排布（承接记忆篇）"]
-        direction LR
-        A["规则层<br/>CLAUDE.md / AGENTS.md<br/>每次会话全文常驻"] --> B["记忆层<br/>结构化条目<br/>执行前命中注入"]
-        B --> C["知识层（本文）<br/>证据文档<br/>执行中按需检索"]
-        C --> D["技能层<br/>SKILL.md<br/>触发时渐进式披露"]
-        D --> E["基建层<br/>MCP 工具 / 脚本<br/>调用即用 · 无需注入"]
-    end
-    style C stroke-width:3px
-```
+<figure class="diagram"><a href="/images/agent-design/knowledge-02.webp"><img src="/images/agent-design/knowledge-02.webp" width="2120" height="356" loading="lazy" decoding="async" alt="二、知识库与它的邻居：规则、记忆、技能、工具的边界"></a></figure>
 
 ### 2.1 本质区别：三条轴
 
@@ -192,12 +173,7 @@ flowchart LR
 
 同一条知识会在层间迁移，这条流动路径是沉淀体系的设计主线：
 
-```mermaid
-flowchart LR
-    A["摸索期<br/>踩坑结论写进规则文件"] --> B["验证稳定<br/>整理成带来源的知识文档"]
-    B --> C["重复使用 3 次以上<br/>固化成技能（整套流程）"]
-    C --> D["调用复杂且高频<br/>封装成工具（知识转成代码）"]
-```
+<figure class="diagram"><a href="/images/agent-design/knowledge-03.webp"><img src="/images/agent-design/knowledge-03.webp" width="1736" height="205" loading="lazy" decoding="async" alt="2.3 判定与迁移：层与层之间是流动的"></a></figure>
 
 例如，团队先把文档命名约定写入知识库，反复采用后可以整理出审阅技能，将稳定的文件读取操作交给工具。迁移的依据是复用频率和步骤稳定性。
 
@@ -249,15 +225,7 @@ flowchart LR
 
 以「排查某个接口在测试环境返回鉴权失败」为例：
 
-```mermaid
-flowchart LR
-    T[任务：测试环境鉴权失败] --> Q[判定缺少哪类事实]
-    Q --> F[按项目、权限和版本检索]
-    F --> V[核验原文与适用条件]
-    V --> B[裁剪证据及来源<br/>纳入本轮窗口预算]
-    B --> A[Agent 执行与引用]
-    A --> L[记录引用和执行结果]
-```
+<figure class="diagram"><a href="/images/agent-design/knowledge-04.webp"><img src="/images/agent-design/knowledge-04.webp" width="2677" height="205" loading="lazy" decoding="async" alt="五、知识与上下文：可用资料怎样进入当次任务"></a></figure>
 
 可以常驻窗口的内容，应当短、稳定、高频，例如必须遵循的项目约定。接口手册、历史排查记录适合按需查询；实时部署信息适合执行时从权威系统读取。一个会持续调用模型的 Agent，重复发送冗余片段会增加费用，还会挤占当前任务信息。长上下文研究在多文档问答等任务中观察到相关信息位于长输入中部时的表现下降，给「全文塞进窗口」提供了反例。【单源：Liu 等，2023】
 
@@ -300,14 +268,7 @@ LLMWiki 模式（以及 Claude Code 一类编码 Agent 的实际行为）走另�
 
 用「测试环境鉴权失败」走一遍完整循环：
 
-```mermaid
-flowchart TD
-    S1[轮次1：阅读任务<br/>判断缺少内部鉴权知识] --> S2[轮次2：阅读目录索引文件<br/>发现「接口鉴权」分类]
-    S2 --> S3[轮次3：全文搜索 Authorization / 401<br/>命中三篇文档]
-    S3 --> S4[轮次4：阅读命中行上下文<br/>判断《接口鉴权指南》最相关]
-    S4 --> S5[轮次5：按标题锚点阅读该文档鉴权章节<br/>发现「2026-09 起测试环境换用新网关」]
-    S5 --> S6[轮次6：核对环境与版本适用<br/>引用进入回答，停止检索]
-```
+<figure class="diagram"><a href="/images/agent-design/knowledge-05.webp"><img src="/images/agent-design/knowledge-05.webp" width="487" height="1290" loading="lazy" decoding="async" alt="6.2 代理式检索：检索智能在模型里"></a></figure>
 
 六轮循环、六次模型调用——这就是「做功」的账：每一轮都消耗 token 与延迟，换来的是管线式得不到的东西——**多跳**（先定位目录，再定位文档，再阅读其中某一节）、**边阅读边决策**（第四轮发现三篇命中后主动收敛到一篇）、**获得完整上下文**（得到的不只是碎片，还有「新网关」这个适用条件，而它可能根本不包含查询关键词）。还有一个隐性收益：查询路径每一步可复现——事后检查时，grep 搜索可以原样重演，向量召回则不能。
 

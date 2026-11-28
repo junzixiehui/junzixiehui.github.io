@@ -21,9 +21,7 @@ next: trace-example
 
 Agent 系统的执行过程则是一条**思考流**：
 
-```
-用户输入 → LLM 思考 → 调工具 → 看结果 → 再思考 → 再调工具 → … → 输出
-```
+<figure class="diagram"><a href="/images/agent-design/observability-01.webp"><img src="/images/agent-design/observability-01.webp" width="911" height="95" loading="lazy" decoding="async" alt="一、Agent 系统的可观测性，难在哪"></a></figure>
 
 这条流上有四个传统日志模型覆盖不了的要素：
 
@@ -32,7 +30,7 @@ Agent 系统的执行过程则是一条**思考流**：
 3. **人是流程的一部分**：Agent 会中途停下来问用户、等审批。用户的回答是执行时间线的一等公民，不是"外部事件"。把人排除在日志之外，时间线就是断的；
 4. **失败会自我修复**：Agent 系统普遍带重试机制——输出格式校验失败注入重试指令、自愈策略自动重跑。这些"第二次尝试"如果和首次尝试混在一起记录，你既算不清成本，也归因不了失败。
 
-一句话总结大多数团队踩过的坑：**不是日志不够多，而是日志的"结构"回答不了 debug 时真正要问的问题。**
+一句话总结大多数团队踩过的坑：<strong class="reading-key">不是日志不够多，而是日志的"结构"回答不了 debug 时真正要问的问题。</strong>
 
 一个典型场景。用户说："帮我优化这个页面。"Agent 干了 3 分钟、花了 8 万 token、调了 20 次工具，最后改坏了另一个功能。用户问"它为什么动那个文件"，你打开日志——只有一堆工具调用的输入输出堆在一起，没有思考、没有分段、没有上下文快照。**这种日志等于没有。**
 
@@ -64,25 +62,7 @@ Agent 系统的执行过程则是一条**思考流**：
 
 假设你对一个编码 Agent 说："帮我优化这个页面的加载速度"。这场协作可能是：
 
-```
-📦 Session「优化页面加载速度」—— 一场目标级协作
-│
-├── 📄 Trace #1（trigger: user_input）
-│   你："帮我优化这个页面的加载速度"
-│   AI 思考 → 分析代码 → 反问澄清
-│   └── 🔄 Turn 1
-│       └── 🔹 think / tool_call(list files) / tool_call(read) / ask_user
-│
-├── 📄 Trace #2（trigger: gate_answer）
-│   AI 曾问你："优化方向偏好视觉体验还是首屏指标？"
-│   你回答："首屏指标优先"，Agent 继续执行
-│   └── 🔄 Turn 2
-│       └── 🔹 user_answer / tool_call(edit) / tool_call(run tests)
-│
-└── 📄 Trace #3（trigger: rephrase）—— 输出格式校验失败，注入重试指令
-    └── 🔄 Turn 3
-        └── 🔹 think（直接产出合规 JSON）
-```
+<figure class="diagram"><a href="/images/agent-design/observability-02.webp"><img src="/images/agent-design/observability-02.webp" width="1082" height="671" loading="lazy" decoding="async" alt="3.1 一个例子讲清四层"></a></figure>
 
 四层的边界定义：
 

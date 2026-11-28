@@ -80,21 +80,7 @@ next: collaboration
 
 ### 知识关联图
 
-```mermaid
-flowchart TB
-    LOOP["「Agent循环」篇<br/>引擎内核"]
-    SESS["本篇：会话与状态<br/>循环的宿主容器"]
-    CE["「Agent上下文工程」篇<br/>经营每轮重发的窗口"]
-    P["「Agent权限」篇<br/>授权是会话的伴生状态"]
-    L["「Agent日志模型」篇<br/>固化的观测账本"]
-    M["「Agent记忆」篇<br/>跨会话资产"]
-
-    SESS -->|"宿主：循环住在会话里"| LOOP
-    LOOP -->|"每轮组装请求时消费"| CE
-    SESS -->|"引擎事件流订阅"| L
-    L -->|"评测提炼后写入"| M
-    P -->|"权限态入账"| SESS
-```
+<figure class="diagram"><a href="/images/agent-design/sessions-01.webp"><img src="/images/agent-design/sessions-01.webp" width="798" height="856" loading="lazy" decoding="async" alt="知识关联图"></a></figure>
 
 ---
 
@@ -230,7 +216,7 @@ Claude Code 对转录条目格式的态度值得抄录："The entry format is in
 
 ### 3.2 恢复 = 重放 + 重建，压缩点是重建基底
 
-resume 的机制一句话：**读转录、重建会话对象、从最后一条完整条目之后继续**。
+resume 的机制一句话：<strong class="reading-key">读转录、重建会话对象、从最后一条完整条目之后继续</strong>。
 
 听起来就是从头到尾顺序重放一遍，实际实现比这讲究。拿 Codex 的 `reconstruct_history_from_rollout` 当例子，它分两步走：
 
@@ -328,20 +314,7 @@ Pi 的 `branchWithSummary()` 在移指针分岔时，顺手给被废弃的那条
 
 ### 5.1 一张状态机
 
-```mermaid
-stateDiagram-v2
-    [*] --> created: createAgentSession
-    created --> running: prompt 启动循环
-    running --> waiting_input: 门控挂起（等人的工具调用）
-    waiting_input --> running: 用户回答作为 tool_result 回注
-    running --> running: 压缩（内部转换，不构成 Turn 边界）
-    running --> interrupted: Esc 打断
-    interrupted --> running: 新输入改道
-    running --> ended: 自然终止 / 预算熔断 / abort
-    waiting_input --> ended: abort / 超时
-    ended --> archived: 保留期到，归档清理
-    archived --> [*]
-```
+<figure class="diagram"><a href="/images/agent-design/sessions-02.webp"><img src="/images/agent-design/sessions-02.webp" width="524" height="367" loading="lazy" decoding="async" alt="5.1 一张状态机"></a></figure>
 
 「Agent循环」篇散落各章的转换全部收进这一张图，再补上容器层独有的两个状态：`archived`（归档清理——Claude Code 转录默认 30 天保留、Codex 有专门的归档子目录 `ARCHIVED_SESSIONS_SUBDIR`【单源：各自文档与源码】）；`waiting_input` 门控挂起——它是循环层的"待命"加容器层的"等一个外部事件"，可以等几分钟也可以等几天。
 
@@ -496,18 +469,7 @@ stateDiagram-v2
 
 把会话当账本记：每一笔状态变更都追加、每一项伴生状态都入账、每一次恢复都按策略兑现。进程只是账本的临时读者，读走换人，账还在：
 
-```mermaid
-flowchart LR
-    LOOP["Agent Loop<br/>状态 = 消息数组"]
-    LEDGER["会话账本<br/>追加式转录 + 五类伴生状态"]
-    RECOV["恢复策略<br/>逐项决定谁回来"]
-    PROC["进程<br/>账本的临时读者"]
-
-    LOOP -->|"每轮追加一笔"| LEDGER
-    LEDGER -->|"重放 + 重建"| RECOV
-    PROC -->|"死了换下一个"| LEDGER
-    RECOV --> PROC
-```
+<figure class="diagram"><a href="/images/agent-design/sessions-03.webp"><img src="/images/agent-design/sessions-03.webp" width="1744" height="281" loading="lazy" decoding="async" alt="观点钉子"></a></figure>
 
 反过来，把会话当内存用——状态活在进程里、恢复听天由命、终态没人收敛——账本上每个窟窿都会在最长等待的那次门控、最不巧的那次发版里变成事故。
 

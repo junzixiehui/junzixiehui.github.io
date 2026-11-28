@@ -41,16 +41,7 @@ Harness 权限设计是 Agent 从演示走向生产的第一道门槛。它回�
 
 ### 与其他知识的关联
 
-```mermaid
-flowchart TD
-    CTX[上下文工程<br/>决定 Agent 想什么] --> TOOL[工具系统<br/>决定能做什么<br/>姊妹篇一]
-    TOOL --> PERM[【权限】<br/>决定做了要不要付代价]
-    PERM --> ORCH[编排<br/>决定怎么组织成系统<br/>姊妹篇二]
-    ORCH -. 环节门控：产出质量 .-> PERM
-    PERM --> OBS[可观测性<br/>权限决策的证据链]
-    OBS --> EVAL[评测<br/>介入频率的归因]
-    EVAL -. 审批过频即规则设计缺陷 .-> PERM
-```
+<figure class="diagram"><a href="/images/agent-design/permissions-01.webp"><img src="/images/agent-design/permissions-01.webp" width="1049" height="1035" loading="lazy" decoding="async" alt="与其他知识的关联"></a></figure>
 
 四者关系：**工具决定能做什么，权限决定做它要不要付代价，编排决定怎么组织着做，日志记录每次放行与拦截的依据——审批数据回流评测，"用户介入频率"超标的根源往往就在权限规则设计上。**
 
@@ -80,7 +71,7 @@ Agent 的价值来自"能真的做事"：改文件、跑命令、发请求。而
 
 第三行最容易被忽略：**审批疲劳本身就是漏洞**。每天弹三十张审批卡，用户就会训练出无脑点"通过"的肌肉记忆，此时审批形同虚设。所以权限设计的目标有两个，缺一不可：拦住危险动作，同时把"需要人看"的次数压到人真的会认真看的水平。
 
-### 1.3 一条铁律：权限在框架手里，模型只能请求【共识】
+### 1.3 一条铁律：<strong class="reading-key">权限在框架手里，模型只能请求</strong>【共识】
 
 Claude Code 官方文档的表述值得原样抄录：
 
@@ -163,14 +154,7 @@ Claude Code 的 Bash 沙箱在操作系统层面强制两条边界：
 
 沙箱与审批组合出当前最优的效率解【单源：Claude Code】：**沙箱内自动放行**。既然命令被 OS 圈在"工作目录 + 断网"里，它的最大破坏力也就是把工作目录弄乱（git 能救回来），那就没必要每条都问。于是得到了一个漂亮的分层：
 
-```mermaid
-flowchart TD
-    ACT[动作请求] --> D{命中 deny 规则？}
-    D -->|是| REJ[拒绝，不执行]
-    D -->|否| S{能进沙箱？}
-    S -->|是| SBX[沙箱内执行<br/>免审批]
-    S -->|否，要外网或要写目录外| PERM[回落常规权限流<br/>该问就问]
-```
+<figure class="diagram"><a href="/images/agent-design/permissions-02.webp"><img src="/images/agent-design/permissions-02.webp" width="756" height="1026" loading="lazy" decoding="async" alt="2.3 沙箱：让操作系统当保安"></a></figure>
 
 沙箱接住了"低危高频"的大头，审批只留给真正出圈的动作——**先隔离，后信任**，审批疲劳的第二个解法。
 
@@ -200,20 +184,7 @@ flowchart TD
 
 单一机制都不足以兜底：prompt 约束会被教唆穿透，规则引擎管不到沙箱外的提权，沙箱挡不住用户自己批出去的危险操作。业界实践自然收敛成纵深防御【本文综合】：
 
-```mermaid
-flowchart TD
-    A["第一层 · 提示层<br/>prompt / 系统指令约束<br/>软性引导，可被注入穿透"] --> B["第二层 · 权限层<br/>规则引擎 + 模式 + 审批<br/>Harness 强制，管住放不放行"]
-    B --> C["第三层 · 沙箱层<br/>OS 级文件系统 + 网络隔离<br/>管住放行后能碰到什么"]
-    C --> D["第四层 · 环境层<br/>容器 / 虚拟机 / 一次性工作区<br/>整体爆炸半径封顶"]
-    style A fill:#f4f4f5
-    style B fill:#d4d4d8
-    style C fill:#71717a
-    style D fill:#3f3f46
-    style A color:#18181b
-    style B color:#18181b
-    style C color:#fafafa
-    style D color:#fafafa
-```
+<figure class="diagram"><a href="/images/agent-design/permissions-03.webp"><img src="/images/agent-design/permissions-03.webp" width="487" height="967" loading="lazy" decoding="async" alt="3.1 四层模型"></a></figure>
 
 每一层的失守都有下一层兜着：教唆穿透了提示层，权限层拦；权限被人误放了，沙箱圈住破坏范围；沙箱被绕过（OS 漏洞、配置失误），环境层保证最坏情况也就是丢一个一次性容器。**层数越靠外，强制性越硬、灵活性越低**——提示层每轮都能改，规则层改了立即生效，沙箱和环境层动一次要停服务。
 
@@ -320,26 +291,7 @@ MCP 协议在工具定义层面引入了 `requiresUserInteraction` 标记【单�
 
 ## 七、收束：全景图
 
-```mermaid
-flowchart TD
-    subgraph 问题["为什么需要权限"]
-        P1[幻觉] --> P2[间接注入]
-        P2 --> P3[被污染的观察结果]
-        P3 --> CORE[模型输出不可信<br/>但执行权在框架手里]
-    end
-    CORE --> TOOLBOX
-    subgraph TOOLBOX["四件套"]
-        R[规则<br/>allow / ask / deny<br/>deny 优先打不穿] --> M[模式<br/>六档松紧预设]
-        M --> S[沙箱<br/>OS 级文件与网络隔离]
-        S --> A[审批<br/>粒度三级<br/>永久允许须见全貌]
-    end
-    TOOLBOX --> DEFENSE[纵深防御<br/>提示层→权限层→沙箱层→环境层]
-    DEFENSE --> GOV[组织治理<br/>托管策略单向棘轮]
-    DEFENSE --> ORCH[环节门控<br/>验收产出质量<br/>姊妹篇《Agent 编排》]
-    A --> OBS[观测时间线<br/>每次放行与拦截留痕]
-    OBS --> EVAL[评测<br/>审批频率归因]
-    EVAL -.->|规则修正| R
-```
+<figure class="diagram"><a href="/images/agent-design/permissions-04.webp"><img src="/images/agent-design/permissions-04.webp" width="1378" height="2015" loading="lazy" decoding="async" alt="七、收束：全景图"></a></figure>
 
 权限设计的全部心法浓缩成四句话：
 
