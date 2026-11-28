@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600" width="1060" height="600">
+  <defs>
+    <!-- 网格背景 -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.04"/>
+    </pattern>
+
+    <!-- 聚光灯渐变 -->
+    <linearGradient id="spotlightGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <!-- 背景径向光晕 -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0621" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 飞轮渐变 -->
+    <linearGradient id="flywheelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- 金色高亮 -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- 箭头标记 -->
+    <marker id="arrowWhite" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="rgba(255,255,255,0.9)"/>
+    </marker>
+
+    <marker id="arrowPurple" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#a855f7"/>
+    </marker>
+
+    <!-- 光晕滤镜 -->
+    <filter id="purpleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. 背景层 -->
+  <rect width="1060" height="600" fill="#0d0621"/>
+  <rect width="1060" height="600" fill="url(#bgGlow)"/>
+  <rect width="1060" height="600" fill="url(#grid)"/>
+
+  <!-- 2. 聚光灯光束 -->
+  <polygon points="530,80 350,550 710,550" fill="url(#spotlightGrad)" opacity="0.6"/>
+
+  <!-- 3. 飞轮结构 - 三环循环 -->
+  <g transform="translate(530, 320)">
+    <!-- 外圈圆环 -->
+    <circle cx="0" cy="0" r="180" fill="none" stroke="#a855f7" stroke-width="2" opacity="0.3"/>
+    <circle cx="0" cy="0" r="160" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.2"/>
+
+    <!-- 环节A：产出创造 -->
+    <g transform="translate(0, -130)">
+      <ellipse cx="0" cy="0" rx="70" ry="45" fill="url(#flywheelGrad)" stroke="#a855f7" stroke-width="2" filter="url(#purpleGlow)"/>
+      <text x="0" y="-5" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">产出创造</text>
+      <text x="0" y="15" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.7)">代码/内容/产品</text>
+    </g>
+
+    <!-- 环节B：复用加速 -->
+    <g transform="translate(113, 65)">
+      <ellipse cx="0" cy="0" rx="70" ry="45" fill="url(#flywheelGrad)" stroke="#a855f7" stroke-width="2" filter="url(#purpleGlow)"/>
+      <text x="0" y="-5" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">复用加速</text>
+      <text x="0" y="15" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.7)">降低下次成本</text>
+    </g>
+
+    <!-- 环节C：质量提升 -->
+    <g transform="translate(-113, 65)">
+      <ellipse cx="0" cy="0" rx="70" ry="45" fill="url(#flywheelGrad)" stroke="#a855f7" stroke-width="2" filter="url(#purpleGlow)"/>
+      <text x="0" y="-5" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">质量提升</text>
+      <text x="0" y="15" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.7)">更易获新成果</text>
+    </g>
+
+    <!-- 循环箭头 -->
+    <!-- A→B -->
+    <path d="M 50 -110 Q 90 -60 100 30" fill="none" stroke="#a855f7" stroke-width="3" marker-end="url(#arrowPurple)" opacity="0.8"/>
+    <!-- B→C -->
+    <path d="M 50 95 Q 0 130 -50 95" fill="none" stroke="#a855f7" stroke-width="3" marker-end="url(#arrowPurple)" opacity="0.8"/>
+    <!-- C→A -->
+    <path d="M -100 30 Q -90 -60 -50 -110" fill="none" stroke="#a855f7" stroke-width="3" marker-end="url(#arrowPurple)" opacity="0.8"/>
+
+    <!-- 中心飞轮图标 -->
+    <circle cx="0" cy="0" r="35" fill="#0d0621" stroke="#f59e0b" stroke-width="3" filter="url(#goldGlow)"/>
+    <text x="0" y="5" text-anchor="middle" font-size="20" font-weight="900" fill="#f59e0b">飞轮</text>
+
+    <!-- 自转箭头 -->
+    <path d="M 25 -15 A 30 30 0 1 1 25 15" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowWhite)" opacity="0.9"/>
+  </g>
+
+  <!-- 4. 启动能量输入标注 -->
+  <g transform="translate(530, 120)">
+    <rect x="-80" y="-20" width="160" height="40" rx="20" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="600" fill="#a855f7">冷启动能量输入 ↑</text>
+  </g>
+
+  <!-- 5. 主标题 -->
+  <text x="80" y="100" font-size="48" font-weight="900" fill="#ffffff" letter-spacing="-1">自催化飞轮</text>
+  <text x="80" y="140" font-size="20" fill="#a855f7" font-weight="600">反应产物 → 加速反应本身</text>
+
+  <!-- 6. 底部对比标注 -->
+  <g transform="translate(80, 520)">
+    <rect x="0" y="-25" width="200" height="50" rx="8" fill="rgba(244,63,94,0.1)" stroke="#f43f5e" stroke-width="1"/>
+    <text x="100" y="-5" text-anchor="middle" font-size="14" font-weight="600" fill="#f43f5e">线性：做一次，得一次</text>
+    <text x="100" y="15" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.7)">外力驱动，停止即归零</text>
+  </g>
+
+  <g transform="translate(780, 520)">
+    <rect x="0" y="-25" width="200" height="50" rx="8" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="1"/>
+    <text x="100" y="-5" text-anchor="middle" font-size="14" font-weight="600" fill="#a855f7">自催化：做一次，更容易</text>
+    <text x="100" y="15" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.7)">内生加速，越转越快</text>
+  </g>
+
+  <!-- 7. 箭头连接对比 -->
+  <path d="M 280 520 L 450 450" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5,5" opacity="0.5"/>
+  <path d="M 780 520 L 610 450" stroke="#a855f7" stroke-width="2" stroke-dasharray="5,5" opacity="0.5"/>
+
+  <!-- 8. 右下角问号 -->
+  <text x="980" y="560" font-size="60" font-weight="900" fill="#f43f5e" opacity="0.8">?</text>
+</svg>

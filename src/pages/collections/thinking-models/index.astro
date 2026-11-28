@@ -1,24 +1,37 @@
 ---
 import Book from '../../../layouts/Book.astro';
+import parts from '../../../data/thinking-models.json';
 const title = '程序员 AI 视角下的底层思维模型';
 const sections = Object.values(import.meta.glob('./*.md', { eager: true }))
   .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
-const chapters = [
-  { number: 1, title: '我们是如何被经验困住的' },
-  { number: 2, title: '什么是模型' },
-];
 ---
 <Book title={title}>
   <h1>{title}</h1>
   <p>推导比记忆更重要。</p>
-  <h2>第一篇 · 元认知</h2>
-  {chapters.map(({ number, title }) => (
-    <section>
-      <h3>第{number}章 · {title}</h3>
-      <ul>
-        {sections.filter((section) => section.frontmatter.chapter === number)
-          .map((section) => <li><a href={section.url}>{section.frontmatter.title}</a></li>)}
-      </ul>
+  <p>六篇 · 十八章 · {sections.length} 节</p>
+  <img class="overview" src="/images/thinking-models/overview.svg" width="1000" height="370" alt="全书六篇概览：元认知、底层规律、工程思维、系统思维、人性认知、应用" />
+  <nav class="parts" aria-label="按篇跳转">
+    {parts.map((part, i) => <a href={`#part-${i + 1}`}>{part.title}</a>)}
+  </nav>
+  {parts.map((part, i) => (
+    <section id={`part-${i + 1}`}>
+      <h2>第{['一','二','三','四','五','六'][i]}篇 · {part.title}</h2>
+      {part.chapters.map(({ number, title }) => (
+        <details open={number === 1}>
+          <summary>第{number}章 · {title}</summary>
+          <ul>
+            {sections.filter((section) => section.frontmatter.chapter === number)
+              .map((section) => <li><a href={section.url}>{section.frontmatter.title}</a></li>)}
+          </ul>
+        </details>
+      ))}
     </section>
   ))}
 </Book>
+<style>
+  .overview { width:100%; margin:1.4rem 0; }
+  .parts { flex-wrap:wrap; justify-content:flex-start; margin-top:1.25rem; gap:.55rem 1.25rem; }
+  section { scroll-margin-top:1rem; }
+  details { border-bottom:1px solid #424750; padding:.7rem 0; }
+  summary { cursor:pointer; font-weight:650; }
+</style>

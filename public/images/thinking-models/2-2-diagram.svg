@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <!-- 阶梯渐变（从下到上颜色变化表示层级提升） -->
+    <linearGradient id="step1Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#475569;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#334155;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="step2Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#5b21b6;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="step3Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.85"/>
+      <stop offset="100%" style="stop-color:#6d28d9;stop-opacity:0.95"/>
+    </linearGradient>
+    <linearGradient id="step4Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="step5Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#0891b2;stop-opacity:1"/>
+    </linearGradient>
+    <!-- 箭头定义 -->
+    <marker id="arrowUp" markerWidth="10" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <polygon points="0 7, 10 3.5, 0 0" fill="rgba(6,182,212,0.6)"/>
+    </marker>
+    <!-- 光晕 -->
+    <filter id="glow3">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="#0d0621"/>
+
+  <!-- 阶梯层（从下到上，价值递增） -->
+
+  <!-- 第1级：记忆模型细节（最底层，价值下降） -->
+  <rect x="150" y="450" width="500" height="60" rx="4" fill="url(#step1Grad)" stroke="rgba(100,116,139,0.5)" stroke-width="1"/>
+
+  <!-- 第2级：选择模型 -->
+  <rect x="175" y="380" width="450" height="60" rx="4" fill="url(#step2Grad)" stroke="rgba(168,85,247,0.5)" stroke-width="1"/>
+
+  <!-- 第3级：判断质量 -->
+  <rect x="200" y="310" width="400" height="60" rx="4" fill="url(#step3Grad)" stroke="rgba(139,92,246,0.5)" stroke-width="1"/>
+
+  <!-- 第4级：整合多模型 -->
+  <rect x="225" y="240" width="350" height="60" rx="4" fill="url(#step4Grad)" stroke="rgba(168,85,247,0.6)" stroke-width="1"/>
+
+  <!-- 第5级：理解边界（最高层，青色强调） -->
+  <rect x="250" y="170" width="300" height="60" rx="4" fill="url(#step5Grad)" filter="url(#glow3)" stroke="rgba(6,182,212,0.6)" stroke-width="1.5"/>
+
+  <!-- 左侧标签：传统时代 vs AI时代 -->
+  <text x="100" y="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle" dominant-baseline="middle">传统</text>
+  <text x="100" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500" fill="#06b6d4" text-anchor="middle" dominant-baseline="middle">AI时代</text>
+
+  <!-- 分隔线 -->
+  <line x1="100" y1="360" x2="100" y2="320" stroke="rgba(168,85,247,0.3)" stroke-width="2" stroke-dasharray="4,2"/>
+
+  <!-- 阶梯标签 -->
+  <!-- 第1级 -->
+  <text x="400" y="485" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#94a3b8" text-anchor="middle" dominant-baseline="middle">死记硬背模型细节</text>
+  <text x="680" y="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start" dominant-baseline="middle">价值下降 ↓</text>
+
+  <!-- 第2级 -->
+  <text x="400" y="415" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">知道问什么问题（选择模型）</text>
+
+  <!-- 第3级 -->
+  <text x="400" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">判断答案质量</text>
+
+  <!-- 第4级 -->
+  <text x="400" y="275" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">整合多个模型</text>
+
+  <!-- 第5级 -->
+  <text x="400" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">理解边界与质疑</text>
+  <text x="580" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500" fill="#06b6d4" text-anchor="start" dominant-baseline="middle">元模型能力 ↑</text>
+
+  <!-- 上升箭头 -->
+  <path d="M 680 480 L 680 200" stroke="rgba(6,182,212,0.4)" stroke-width="2" fill="none" marker-end="url(#arrowUp)"/>
+
+  <!-- 标题 -->
+  <text x="400" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">AI时代的模型思维</text>
+  <text x="400" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#c4b5fd" text-anchor="middle" dominant-baseline="middle">从记忆细节到元模型能力的演进</text>
+
+  <!-- 底部说明 -->
+  <text x="400" y="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="400" fill="#c4b5fd" text-anchor="middle" dominant-baseline="middle">死记硬背的价值下降，选择、质疑、整合模型的能力变得更加重要</text>
+</svg>

@@ -1,0 +1,104 @@
+[
+  {
+    "title": "元认知",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "我们是如何被经验困住的"
+      },
+      {
+        "number": 2,
+        "title": "什么是模型"
+      }
+    ]
+  },
+  {
+    "title": "底层规律",
+    "chapters": [
+      {
+        "number": 3,
+        "title": "数学思维"
+      },
+      {
+        "number": 4,
+        "title": "能量与秩序"
+      },
+      {
+        "number": 5,
+        "title": "资源与约束"
+      },
+      {
+        "number": 6,
+        "title": "进化与适应"
+      },
+      {
+        "number": 7,
+        "title": "催化与临界"
+      },
+      {
+        "number": 8,
+        "title": "经济思维"
+      }
+    ]
+  },
+  {
+    "title": "工程思维",
+    "chapters": [
+      {
+        "number": 9,
+        "title": "还原论与分解"
+      },
+      {
+        "number": 10,
+        "title": "抽象"
+      },
+      {
+        "number": 11,
+        "title": "复制与冗余"
+      }
+    ]
+  },
+  {
+    "title": "系统思维",
+    "chapters": [
+      {
+        "number": 12,
+        "title": "系统思维"
+      }
+    ]
+  },
+  {
+    "title": "人性认知",
+    "chapters": [
+      {
+        "number": 13,
+        "title": "人性的操作系统"
+      },
+      {
+        "number": 14,
+        "title": "决策偏差"
+      }
+    ]
+  },
+  {
+    "title": "应用",
+    "chapters": [
+      {
+        "number": 15,
+        "title": "商业世界的底层逻辑"
+      },
+      {
+        "number": 16,
+        "title": "个人成长的操作系统"
+      },
+      {
+        "number": 17,
+        "title": "跨学科模型迁移"
+      },
+      {
+        "number": 18,
+        "title": "成为狐狸"
+      }
+    ]
+  }
+]

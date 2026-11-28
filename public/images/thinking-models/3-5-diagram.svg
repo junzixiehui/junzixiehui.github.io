@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.04"/>
+    </pattern>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0621" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="axiomGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="theoremGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="conclusionGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.4"/>
+    </linearGradient>
+    <filter id="goldGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="purpleGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowDown" markerWidth="8" markerHeight="6" refX="4" refY="6" orient="auto">
+      <polygon points="0 0, 8 0, 4 6" fill="rgba(255,255,255,0.5)"/>
+    </marker>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1060" height="600" fill="#0d0621"/>
+  <rect width="1060" height="600" fill="url(#bgGlow)"/>
+  <rect width="1060" height="600" fill="url(#grid)"/>
+  
+  <!-- 标题 -->
+  <text x="530" y="48" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">公理化思维：从根基到结论</text>
+  <text x="530" y="78" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="rgba(255,255,255,0.55)" text-anchor="middle">找出无需证明的公理，通过逻辑推导建立整个知识体系</text>
+  
+  <!-- 金字塔结构 -->
+  <g transform="translate(80, 130)">
+    
+    <!-- 第一层：公理 (最底层，最宽) -->
+    <polygon points="380,0 50,180 710,180" fill="none" stroke="url(#axiomGrad)" stroke-width="2" filter="url(#goldGlow)"/>
+    <polygon points="380,0 50,180 710,180" fill="rgba(245,158,11,0.08)"/>
+    
+    <!-- 公理层内容 -->
+    <g transform="translate(120, 50)">
+      <rect x="0" y="0" width="500" height="55" rx="8" fill="rgba(245,158,11,0.15)" stroke="rgba(245,158,11,0.4)" stroke-width="1"/>
+      <text x="250" y="20" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#f59e0b" text-anchor="middle">公理 Axions</text>
+      <text x="250" y="42" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">不证自明的基本命题 — 体系的起点</text>
+    </g>
+    
+    <!-- 公理示例 -->
+    <g transform="translate(100, 115)">
+      <rect x="0" y="0" width="140" height="35" rx="6" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+      <text x="70" y="22" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle">公理1：两点定直线</text>
+    </g>
+    <g transform="translate(260, 115)">
+      <rect x="0" y="0" width="140" height="35" rx="6" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+      <text x="70" y="22" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle">公理2：直线可延长</text>
+    </g>
+    <g transform="translate(420, 115)">
+      <rect x="0" y="0" width="140" height="35" rx="6" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+      <text x="70" y="22" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle">公理3：圆心半径定圆</text>
+    </g>
+    
+    <!-- 第二层：定理 -->
+    <polygon points="380,200 130,340 630,340" fill="none" stroke="url(#theoremGrad)" stroke-width="2" filter="url(#purpleGlow)"/>
+    <polygon points="380,200 130,340 630,340" fill="rgba(168,85,247,0.08)"/>
+    
+    <!-- 定理层内容 -->
+    <g transform="translate(180, 230)">
+      <rect x="0" y="0" width="400" height="45" rx="8" fill="rgba(168,85,247,0.15)" stroke="rgba(168,85,247,0.4)" stroke-width="1"/>
+      <text x="200" y="18" font-family="PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#a855f7" text-anchor="middle">定理 Theorems</text>
+      <text x="200" y="36" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">从公理逻辑推导出的命题</text>
+    </g>
+    
+    <!-- 定理示例 -->
+    <g transform="translate(150, 285)">
+      <rect x="0" y="0" width="150" height="30" rx="5" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <text x="75" y="20" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle">三角形内角和=180°</text>
+    </g>
+    <g transform="translate(320, 285)">
+      <rect x="0" y="0" width="150" height="30" rx="5" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <text x="75" y="20" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle">勾股定理</text>
+    </g>
+    
+    <!-- 第三层：应用结论 -->
+    <polygon points="380,360 230,450 530,450" fill="none" stroke="url(#conclusionGrad)" stroke-width="2"/>
+    <polygon points="380,360 230,450 530,450" fill="rgba(6,182,212,0.08)"/>
+    
+    <!-- 应用层内容 -->
+    <g transform="translate(250, 380)">
+      <rect x="0" y="0" width="260" height="35" rx="8" fill="rgba(6,182,212,0.15)" stroke="rgba(6,182,212,0.4)" stroke-width="1"/>
+      <text x="130" y="15" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#06b6d4" text-anchor="middle">应用结论</text>
+      <text x="130" y="30" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">解决具体问题</text>
+    </g>
+    
+    <!-- 推导箭头 -->
+    <line x1="380" y1="185" x2="380" y2="200" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+    <polygon points="380,200 375,190 385,190" fill="rgba(255,255,255,0.5)"/>
+    
+    <line x1="380" y1="345" x2="380" y2="360" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+    <polygon points="380,360 375,350 385,350" fill="rgba(255,255,255,0.5)"/>
+    
+  </g>
+  
+  <!-- 左侧：第一性原理 -->
+  <g transform="translate(60, 130)">
+    <rect x="0" y="0" width="160" height="180" rx="12" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+    <text x="80" y="28" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#f59e0b" text-anchor="middle">第一性原理</text>
+    <line x1="15" y1="42" x2="145" y2="42" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+    
+    <text x="80" y="70" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">归零</text>
+    <text x="80" y="90" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">放下现有假设</text>
+    
+    <text x="80" y="120" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">解构</text>
+    <text x="80" y="140" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">拆解到基本组成</text>
+    
+    <text x="80" y="170" font-family="PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">重构</text>
+  </g>
+  
+  <!-- 右侧：马斯克案例 -->
+  <g transform="translate(840, 130)">
+    <rect x="0" y="0" width="160" height="180" rx="12" fill="rgba(244,63,94,0.08)" stroke="rgba(244,63,94,0.3)" stroke-width="1"/>
+    <text x="80" y="28" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#f43f5e" text-anchor="middle">马斯克案例</text>
+    <line x1="15" y1="42" x2="145" y2="42" stroke="rgba(244,63,94,0.3)" stroke-width="1"/>
+    
+    <text x="80" y="70" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.8)" text-anchor="middle">电池价格问题</text>
+    <text x="80" y="95" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" text-anchor="middle">市场价: $600/kWh</text>
+    <text x="80" y="115" font-family="PingFang SC, sans-serif" font-size="11" fill="#06b6d4" text-anchor="middle">↓ 解构</text>
+    <text x="80" y="135" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" text-anchor="middle">材料成本: $80/kWh</text>
+    <text x="80" y="160" font-family="PingFang SC, sans-serif" font-size="11" fill="#f59e0b" text-anchor="middle">→ 优化制造</text>
+    <text x="80" y="175" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="middle">现成本: &lt;$100/kWh</text>
+  </g>
+  
+  <!-- AI对比 -->
+  <g transform="translate(60, 330)">
+    <rect x="0" y="0" width="160" height="100" rx="10" fill="rgba(168,85,247,0.08)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    <text x="80" y="25" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#a855f7" text-anchor="middle">AI vs 公理化</text>
+    <line x1="15" y1="38" x2="145" y2="38" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    
+    <text x="80" y="60" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">AI：统计模式匹配</text>
+    <text x="80" y="80" font-family="PingFang SC, sans-serif" font-size="11" fill="#f43f5e" text-anchor="middle">会"自信地犯错"</text>
+    <text x="80" y="95" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">无严格逻辑链条</text>
+  </g>
+  
+  <!-- 右侧应用场景 -->
+  <g transform="translate(840, 330)">
+    <rect x="0" y="0" width="160" height="100" rx="10" fill="rgba(6,182,212,0.08)" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    <text x="80" y="25" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#06b6d4" text-anchor="middle">程序员应用</text>
+    <line x1="15" y1="38" x2="145" y2="38" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    
+    <text x="80" y="58" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">架构设计</text>
+    <text x="80" y="78" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">从约束推导决策</text>
+    <text x="80" y="95" font-family="PingFang SC, sans-serif" font-size="10" fill="#06b6d4" text-anchor="middle">避免"信仰之争"</text>
+  </g>
+  
+  <!-- 底部关键洞察 -->
+  <g transform="translate(200, 545)">
+    <rect x="0" y="0" width="660" height="40" rx="20" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.4)" stroke-width="1"/>
+    <text x="330" y="26" font-family="PingFang SC, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">
+      公理化思维：从<tspan fill="#f59e0b">"信仰之争"</tspan>变成<tspan fill="#06b6d4">"逻辑推导"</tspan>
+    </text>
+  </g>
+  
+</svg>

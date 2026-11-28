@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.04"/>
+    </pattern>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0621" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="powerGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="normalGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.4"/>
+    </linearGradient>
+    <filter id="redGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="cyanGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1060" height="600" fill="#0d0621"/>
+  <rect width="1060" height="600" fill="url(#bgGlow)"/>
+  <rect width="1060" height="600" fill="url(#grid)"/>
+  
+  <!-- 标题 -->
+  <text x="530" y="48" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">幂律分布：赢家通吃的世界</text>
+  <text x="530" y="78" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="rgba(255,255,255,0.55)" text-anchor="middle">P(x) = C × x^(-a) — 极少数占据大部分资源</text>
+  
+  <!-- 左侧：正态分布 -->
+  <g transform="translate(80, 450)">
+    <!-- 坐标轴 -->
+    <line x1="0" y1="0" x2="400" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <line x1="200" y1="0" x2="200" y2="-280" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    
+    <text x="200" y="25" font-family="PingFang SC, sans-serif" font-size="14" fill="rgba(255,255,255,0.5)" text-anchor="middle">x (事件大小)</text>
+    
+    <!-- 正态分布曲线 -->
+    <path d="M 40,0 
+             Q 80,-5 100,-20
+             Q 130,-50 160,-100
+             Q 180,-150 195,-200
+             Q 200,-220 200,-230
+             Q 205,-220 210,-200
+             Q 225,-150 245,-100
+             Q 275,-50 305,-20
+             Q 325,-5 365,0" 
+          fill="none" stroke="url(#normalGrad)" stroke-width="3" filter="url(#cyanGlow)"/>
+    
+    <!-- 填充 -->
+    <path d="M 40,0 
+             Q 80,-5 100,-20
+             Q 130,-50 160,-100
+             Q 180,-150 195,-200
+             Q 200,-220 200,-230
+             Q 205,-220 210,-200
+             Q 225,-150 245,-100
+             Q 275,-50 305,-20
+             Q 325,-5 365,0 Z" 
+          fill="rgba(6,182,212,0.1)"/>
+    
+    <text x="200" y="-250" font-family="PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#06b6d4" text-anchor="middle">正态分布</text>
+    
+    <!-- 说明 -->
+    <text x="200" y="-60" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" text-anchor="middle">极端事件罕见</text>
+  </g>
+  
+  <!-- 右侧：幂律分布 -->
+  <g transform="translate(580, 450)">
+    <!-- 坐标轴 -->
+    <line x1="0" y1="0" x2="400" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <line x1="0" y1="0" x2="0" y2="-280" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    
+    <text x="200" y="25" font-family="PingFang SC, sans-serif" font-size="14" fill="rgba(255,255,255,0.5)" text-anchor="middle">x (事件大小)</text>
+    
+    <!-- 幂律分布曲线 - 厚尾 -->
+    <path d="M 5,-250 
+             Q 20,-180 40,-120
+             Q 60,-80 100,-50
+             Q 150,-28 200,-18
+             Q 280,-10 360,-5
+             L 400,-3" 
+          fill="none" stroke="url(#powerGrad)" stroke-width="3" filter="url(#redGlow)"/>
+    
+    <!-- 填充 -->
+    <path d="M 5,-250 
+             Q 20,-180 40,-120
+             Q 60,-80 100,-50
+             Q 150,-28 200,-18
+             Q 280,-10 360,-5
+             L 400,-3 L 400,0 L 5,0 Z" 
+          fill="rgba(244,63,94,0.1)"/>
+    
+    <text x="250" y="-250" font-family="PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#f43f5e" text-anchor="middle">幂律分布</text>
+    
+    <!-- 厚尾标注 -->
+    <path d="M 300,-5 L 300,-60" stroke="rgba(244,63,94,0.5)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="300" y="-70" font-family="PingFang SC, sans-serif" font-size="11" fill="#f43f5e" text-anchor="middle">厚尾!</text>
+    
+    <text x="150" y="-100" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" text-anchor="middle">极端事件相对常见</text>
+  </g>
+  
+  <!-- 中间对比箭头 -->
+  <g transform="translate(480, 280)">
+    <text x="50" y="0" font-family="PingFang SC, sans-serif" font-size="20" fill="rgba(255,255,255,0.3)" text-anchor="middle">VS</text>
+  </g>
+  
+  <!-- 左侧面板：正态世界 -->
+  <g transform="translate(60, 130)">
+    <rect x="0" y="0" width="180" height="160" rx="10" fill="rgba(6,182,212,0.08)" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    <text x="90" y="28" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#06b6d4" text-anchor="middle">正态世界</text>
+    <line x1="15" y1="42" x2="165" y2="42" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+    
+    <circle cx="25" cy="65" r="3" fill="#06b6d4"/>
+    <text x="38" y="70" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">个体差异不大</text>
+    
+    <circle cx="25" cy="90" r="3" fill="#06b6d4"/>
+    <text x="38" y="95" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">极端事件罕见</text>
+    
+    <circle cx="25" cy="115" r="3" fill="#06b6d4"/>
+    <text x="38" y="120" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">平均代表典型</text>
+    
+    <circle cx="25" cy="140" r="3" fill="#06b6d4"/>
+    <text x="38" y="145" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">努力有稳定回报</text>
+  </g>
+  
+  <!-- 右侧面板：幂律世界 -->
+  <g transform="translate(820, 130)">
+    <rect x="0" y="0" width="180" height="160" rx="10" fill="rgba(244,63,94,0.08)" stroke="rgba(244,63,94,0.3)" stroke-width="1"/>
+    <text x="90" y="28" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#f43f5e" text-anchor="middle">幂律世界</text>
+    <line x1="15" y1="42" x2="165" y2="42" stroke="rgba(244,63,94,0.3)" stroke-width="1"/>
+    
+    <circle cx="25" cy="65" r="3" fill="#f43f5e"/>
+    <text x="38" y="70" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">个体差异巨大</text>
+    
+    <circle cx="25" cy="90" r="3" fill="#f43f5e"/>
+    <text x="38" y="95" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">极端事件常见</text>
+    
+    <circle cx="25" cy="115" r="3" fill="#f43f5e"/>
+    <text x="38" y="120" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">平均没有意义</text>
+    
+    <circle cx="25" cy="140" r="3" fill="#f43f5e"/>
+    <text x="38" y="145" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">赢家通吃</text>
+  </g>
+  
+  <!-- 中间优先连接模型 -->
+  <g transform="translate(340, 130)">
+    <rect x="0" y="0" width="380" height="160" rx="12" fill="rgba(168,85,247,0.08)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    <text x="190" y="28" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">优先连接：强者愈强的机制</text>
+    <line x1="20" y1="42" x2="360" y2="42" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    
+    <text x="190" y="70" font-family="PingFang SC, sans-serif" font-size="13" fill="rgba(255,255,255,0.8)" text-anchor="middle">越受欢迎，越容易被连接</text>
+    <text x="190" y="95" font-family="PingFang SC, sans-serif" font-size="13" fill="rgba(255,255,255,0.8)" text-anchor="middle">更多导致更多</text>
+    
+    <text x="190" y="130" font-family="PingFang SC, sans-serif" font-size="12" fill="#a855f7" text-anchor="middle">"凡有的，还要加给他"</text>
+    <text x="190" y="150" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" text-anchor="middle">— 马太效应</text>
+  </g>
+  
+  <!-- AI时代幂律 -->
+  <g transform="translate(340, 310)">
+    <rect x="0" y="0" width="380" height="80" rx="10" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+    <text x="190" y="25" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#f59e0b" text-anchor="middle">AI时代的幂律效应</text>
+    <text x="190" y="50" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">头部模型占据大部分使用量 | 极少数人产生巨大价值</text>
+    <text x="190" y="70" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" text-anchor="middle">数据越多 → 能力越强 → 用户越多</text>
+  </g>
+  
+  <!-- 底部关键洞察 -->
+  <g transform="translate(200, 545)">
+    <rect x="0" y="0" width="660" height="40" rx="20" fill="rgba(244,63,94,0.12)" stroke="rgba(244,63,94,0.4)" stroke-width="1"/>
+    <text x="330" y="26" font-family="PingFang SC, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">
+      在幂律领域，<tspan fill="#f43f5e">要么成为头部</tspan>，要么<tspan fill="#a855f7">选择你能成为头部的细分领域</tspan>
+    </text>
+  </g>
+  
+</svg>

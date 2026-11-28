@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.04"/>
+    </pattern>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0621" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="cycleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1060" height="600" fill="#0d0621"/>
+  <rect width="1060" height="600" fill="url(#bgGlow)"/>
+  <rect width="1060" height="600" fill="url(#grid)"/>
+  
+  <!-- 标题 -->
+  <text x="530" y="48" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">耗散结构三条件</text>
+  <text x="530" y="80" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="rgba(255,255,255,0.55)" text-anchor="middle">普里戈金（1977年诺贝尔奖）：有序不需要精密控制，只需要正确的条件</text>
+  
+  <!-- 三个条件卡片 -->
+  <g transform="translate(60, 110)">
+    <!-- 条件1 -->
+    <rect x="0" y="0" width="300" height="340" rx="16" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.4)" stroke-width="1.5"/>
+    <circle cx="150" cy="60" r="35" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"/>
+    <text x="150" y="68" font-family="PingFang SC, sans-serif" font-size="24" font-weight="900" fill="#22c55e" text-anchor="middle">1</text>
+    
+    <text x="150" y="120" font-family="PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#22c55e" text-anchor="middle">开放性</text>
+    <text x="150" y="145" font-family="PingFang SC, sans-serif" font-size="13" fill="rgba(255,255,255,0.6)" text-anchor="middle">系统与外界有能量和物质交换</text>
+    
+    <line x1="30" y1="165" x2="270" y2="165" stroke="rgba(34,197,94,0.3)" stroke-width="1"/>
+    
+    <g transform="translate(30, 180)">
+      <text x="120" y="0" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">本质含义</text>
+      <rect x="0" y="15" width="240" height="45" rx="8" fill="rgba(34,197,94,0.1)" stroke="rgba(34,197,94,0.3)" stroke-width="1"/>
+      <text x="120" y="43" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle">边界可渗透，而非封闭</text>
+    </g>
+    
+    <g transform="translate(30, 260)">
+      <text x="120" y="0" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">企业应用</text>
+      <rect x="0" y="15" width="240" height="50" rx="8" fill="rgba(34,197,94,0.15)" stroke="rgba(34,197,94,0.4)" stroke-width="1"/>
+      <text x="120" y="35" font-family="PingFang SC, sans-serif" font-size="10" fill="#22c55e" text-anchor="middle">引入新人才、新信息</text>
+      <text x="120" y="52" font-family="PingFang SC, sans-serif" font-size="10" fill="#22c55e" text-anchor="middle">与市场保持密切连接</text>
+    </g>
+  </g>
+  
+  <g transform="translate(380, 110)">
+    <!-- 条件2 -->
+    <rect x="0" y="0" width="300" height="340" rx="16" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.4)" stroke-width="1.5"/>
+    <circle cx="150" cy="60" r="35" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+    <text x="150" y="68" font-family="PingFang SC, sans-serif" font-size="24" font-weight="900" fill="#f59e0b" text-anchor="middle">2</text>
+    
+    <text x="150" y="120" font-family="PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#f59e0b" text-anchor="middle">远离平衡态</text>
+    <text x="150" y="145" font-family="PingFang SC, sans-serif" font-size="13" fill="rgba(255,255,255,0.6)" text-anchor="middle">系统处于非稳定状态</text>
+    
+    <line x1="30" y1="165" x2="270" y2="165" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+    
+    <g transform="translate(30, 180)">
+      <text x="120" y="0" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">本质含义</text>
+      <rect x="0" y="15" width="240" height="45" rx="8" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+      <text x="120" y="43" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle">不能躺平，存在持续的压力</text>
+    </g>
+    
+    <g transform="translate(30, 260)">
+      <text x="120" y="0" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">企业应用</text>
+      <rect x="0" y="15" width="240" height="50" rx="8" fill="rgba(245,158,11,0.15)" stroke="rgba(245,158,11,0.4)" stroke-width="1"/>
+      <text x="120" y="35" font-family="PingFang SC, sans-serif" font-size="10" fill="#f59e0b" text-anchor="middle">打破部门墙、KPI绑定</text>
+      <text x="120" y="52" font-family="PingFang SC, sans-serif" font-size="10" fill="#f59e0b" text-anchor="middle">让市场压力传导到每个人</text>
+    </g>
+  </g>
+  
+  <g transform="translate(700, 110)">
+    <!-- 条件3 -->
+    <rect x="0" y="0" width="300" height="340" rx="16" fill="rgba(168,85,247,0.08)" stroke="rgba(168,85,247,0.4)" stroke-width="1.5"/>
+    <circle cx="150" cy="60" r="35" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="2"/>
+    <text x="150" y="68" font-family="PingFang SC, sans-serif" font-size="24" font-weight="900" fill="#a855f7" text-anchor="middle">3</text>
+    
+    <text x="150" y="120" font-family="PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#a855f7" text-anchor="middle">非线性作用</text>
+    <text x="150" y="145" font-family="PingFang SC, sans-serif" font-size="13" fill="rgba(255,255,255,0.6)" text-anchor="middle">内部存在正反馈机制</text>
+    
+    <line x1="30" y1="165" x2="270" y2="165" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    
+    <g transform="translate(30, 180)">
+      <text x="120" y="0" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">本质含义</text>
+      <rect x="0" y="15" width="240" height="45" rx="8" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <text x="120" y="43" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle">小变化可引发大结果</text>
+    </g>
+    
+    <g transform="translate(30, 260)">
+      <text x="120" y="0" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">企业应用</text>
+      <rect x="0" y="15" width="240" height="50" rx="8" fill="rgba(168,85,247,0.15)" stroke="rgba(168,85,247,0.4)" stroke-width="1"/>
+      <text x="120" y="35" font-family="PingFang SC, sans-serif" font-size="10" fill="#a855f7" text-anchor="middle">建立反馈回路</text>
+      <text x="120" y="52" font-family="PingFang SC, sans-serif" font-size="10" fill="#a855f7" text-anchor="middle">快速响应外部变化</text>
+    </g>
+  </g>
+  
+  <!-- 底部核心结论 -->
+  <g transform="translate(130, 475)">
+    <rect x="0" y="0" width="800" height="100" rx="16" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.4)" stroke-width="1.5"/>
+    <text x="400" y="35" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#06b6d4" text-anchor="middle">耗散结构的核心特征</text>
+    
+    <text x="400" y="65" font-family="PingFang SC, sans-serif" font-size="14" fill="rgba(255,255,255,0.8)" text-anchor="middle">有序依赖于持续的能量流动</text>
+    <text x="400" y="88" font-family="PingFang SC, sans-serif" font-size="13" fill="#f43f5e" text-anchor="middle">一旦流动停止，有序就会崩溃</text>
+  </g>
+  
+</svg>

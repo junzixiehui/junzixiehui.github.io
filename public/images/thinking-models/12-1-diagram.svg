@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000">
+  <defs>
+    <!-- 纸张纹理与光照 -->
+    <filter id="paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#fdfbf7" surfaceScale="1.5" result="light">
+        <feDistantLight azimuth="60" elevation="50"/>
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+    </filter>
+    
+    <!-- 手绘线条抖动效果 -->
+    <filter id="handDrawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="3" result="turbulence"/>
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- 墨水晕染效果 -->
+    <filter id="ink" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- 荧光笔高亮效果 -->
+    <linearGradient id="highlighter" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#fef08a" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1400" height="1000" fill="#fdfbf7" filter="url(#paper)"/>
+  
+  <!-- 笔记本点阵背景 (Dot Grid) -->
+  <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#e2e0d8"/>
+  </pattern>
+  <rect width="1400" height="1000" fill="url(#dots)"/>
+
+  <!-- ================= 顶部标题 ================= -->
+  <g filter="url(#handDrawn)">
+    <path d="M 500 60 Q 700 40 900 60" fill="none" stroke="#1a3a5c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 510 68 Q 700 50 890 68" fill="none" stroke="#1a3a5c" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <text x="700" y="45" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="36" fill="#1a3a5c" font-weight="bold" filter="url(#ink)" letter-spacing="4">
+    《系统的本质》核心知识图谱
+  </text>
+  <text x="700" y="85" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#4a5568" filter="url(#ink)">
+    要素 · 连接 · 功能 —— 真正的高手，能一眼看穿隐形连接
+  </text>
+
+  <!-- ================= 根节点 (左侧) ================= -->
+  <g filter="url(#handDrawn)">
+    <!-- 荧光笔高亮底色 -->
+    <rect x="45" y="465" width="190" height="70" rx="15" fill="url(#highlighter)" transform="rotate(-2, 140, 500)"/>
+    <!-- 手绘边框 -->
+    <rect x="40" y="460" width="200" height="80" rx="15" fill="none" stroke="#1a3a5c" stroke-width="3" transform="rotate(-1, 140, 500)"/>
+    <rect x="43" y="463" width="194" height="74" rx="12" fill="none" stroke="#1a3a5c" stroke-width="1" opacity="0.5" transform="rotate(-1, 140, 500)"/>
+  </g>
+  <text x="140" y="500" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="26" fill="#1a3a5c" font-weight="bold" filter="url(#ink)">
+    系统的本质
+  </text>
+  <text x="140" y="525" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#c0392b" filter="url(#ink)">
+    (不是零件的集合)
+  </text>
+
+  <!-- ================= 分支 1: 认知重塑 (Top) ================= -->
+  <g filter="url(#handDrawn)" fill="none" stroke="#2c5282" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 240 500 C 300 500, 300 180, 360 180"/>
+  </g>
+  <g filter="url(#handDrawn)">
+    <rect x="360" y="155" width="140" height="50" rx="8" fill="#fff" stroke="#2c5282" stroke-width="2"/>
+  </g>
+  <text x="430" y="187" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#2c5282" font-weight="bold">1. 认知重塑</text>
+
+  <!-- 1.1 -->
+  <path d="M 500 180 C 530 180, 530 130, 560 130" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="570" y="135" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#c0392b" font-weight="bold">代码多 ≠ 复杂：</tspan>100万行的屎山 vs 100行的艺术
+  </text>
+  <text x="570" y="158" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">真正的复杂不在于数量，而在于模块间的连接方式。</text>
+
+  <!-- 1.2 -->
+  <path d="M 500 180 C 530 180, 530 210, 560 210" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="570" y="215" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#c0392b" font-weight="bold">系统 ≠ 零件堆砌：</tspan>发动机+轮胎+方向盘 ≠ 车
+  </text>
+  <text x="570" y="238" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">把顶尖要素堆在一起，如果没有好的连接，只会是一堆废铁。</text>
+
+
+  <!-- ================= 分支 2: 核心三要素 (Upper Mid) ================= -->
+  <g filter="url(#handDrawn)" fill="none" stroke="#2b6cb0" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 240 500 C 300 500, 300 380, 360 380"/>
+  </g>
+  <g filter="url(#handDrawn)">
+    <rect x="360" y="355" width="140" height="50" rx="8" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+  </g>
+  <text x="430" y="387" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#2b6cb0" font-weight="bold">2. 核心三要素</text>
+
+  <!-- 2.1 要素 -->
+  <path d="M 500 380 C 530 380, 530 310, 560 310" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <rect x="570" y="290" width="60" height="28" rx="4" fill="#e2e8f0" filter="url(#handDrawn)"/>
+  <text x="600" y="310" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" font-weight="bold">要素</text>
+  <text x="640" y="310" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    (看得见)：最容易被关注，也最容易被替换。
+  </text>
+  <text x="640" y="332" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">陷阱：遇到问题就想换人、加服务器，往往治标不治本。</text>
+
+  <!-- 2.2 连接 -->
+  <path d="M 500 380 C 530 380, 530 380, 560 380" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <rect x="570" y="360" width="60" height="28" rx="4" fill="#fed7d7" filter="url(#handDrawn)"/>
+  <text x="600" y="380" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#c53030" font-weight="bold">连接</text>
+  <text x="640" y="380" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    (看不见)：决定系统成败的关键。
+  </text>
+  <text x="640" y="402" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">表现形式：协作协议、沟通机制、网络调用、反馈回路。</text>
+
+  <!-- 2.3 目的 -->
+  <path d="M 500 380 C 530 380, 530 450, 560 450" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <rect x="570" y="430" width="60" height="28" rx="4" fill="#e2e8f0" filter="url(#handDrawn)"/>
+  <text x="600" y="450" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" font-weight="bold">目的</text>
+  <text x="640" y="450" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    (驱动力)：系统会忠实执行<tspan fill="#c0392b">"真实目的"</tspan>而非"宣称目的"。
+  </text>
+  <text x="640" y="472" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">案例：社交平台宣称"连接世界"，真实目的是"停留时长" → 导致推送愤怒内容。</text>
+
+
+  <!-- ================= 分支 3: 致命陷阱与反直觉 (Lower Mid) ================= -->
+  <g filter="url(#handDrawn)" fill="none" stroke="#d69e2e" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 240 500 C 300 500, 300 620, 360 620"/>
+  </g>
+  <g filter="url(#handDrawn)">
+    <rect x="360" y="595" width="160" height="50" rx="8" fill="#fff" stroke="#d69e2e" stroke-width="2"/>
+  </g>
+  <text x="440" y="627" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#b7791f" font-weight="bold">3. 致命陷阱与反直觉</text>
+
+  <!-- 3.1 -->
+  <path d="M 520 620 C 550 620, 550 550, 580 550" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="590" y="555" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#d69e2e" font-weight="bold">整体 > 部分之和：</tspan>梦之队的平庸表现
+  </text>
+  <text x="590" y="578" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">顶尖架构师+前端+后端，因缺乏统一连接(协作协议)，内耗导致产出不如大学生。</text>
+
+  <!-- 3.2 -->
+  <path d="M 520 620 C 550 620, 550 620, 580 620" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="590" y="625" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#d69e2e" font-weight="bold">系统会自我保护：</tspan>减肥为何在第三周崩溃？
+  </text>
+  <text x="590" y="648" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">身体感知"饥荒"→调低代谢/分泌压力激素。你对抗的是整个系统的稳态(生存)。</text>
+
+  <!-- 3.3 -->
+  <path d="M 520 620 C 550 620, 550 690, 580 690" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="590" y="695" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#d69e2e" font-weight="bold">因果迟滞 (Distant)：</tspan>空间与时间的错位
+  </text>
+  <text x="590" y="718" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">A地做的改动，影响在B地显现，中间隔着三个月。单点分析无法预测系统行为。</text>
+
+
+  <!-- ================= 分支 4: 程序员实战与边界 (Bottom) ================= -->
+  <g filter="url(#handDrawn)" fill="none" stroke="#38a169" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 240 500 C 300 500, 300 840, 360 840"/>
+  </g>
+  <g filter="url(#handDrawn)">
+    <rect x="360" y="815" width="180" height="50" rx="8" fill="#fff" stroke="#38a169" stroke-width="2"/>
+  </g>
+  <text x="450" y="847" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#2f855a" font-weight="bold">4. 程序员实战与边界</text>
+
+  <!-- 4.1 -->
+  <path d="M 540 840 C 570 840, 570 770, 600 770" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="775" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#38a169" font-weight="bold">Bug藏在空白处：</tspan>消失的 500 毫秒
+  </text>
+  <text x="610" y="798" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">各微服务响应极快，但总耗时1秒。瓶颈在连接：网络重试、序列化抖动、鉴权查库。</text>
+
+  <!-- 4.2 -->
+  <path d="M 540 840 C 570 840, 570 840, 600 840" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="845" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#38a169" font-weight="bold">修理系统找连接：</tspan>连接池崩溃灾难
+  </text>
+  <text x="610" y="868" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">数据库硬件升5倍，上线全站崩溃。因为连接池配置没改，瞬间并发打挂中间件。</text>
+
+  <!-- 4.3 -->
+  <path d="M 540 840 C 570 840, 570 910, 600 910" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="915" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#38a169" font-weight="bold">AI时代与适用边界：</tspan>理解行为 > 理解零件
+  </text>
+  <text x="610" y="938" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">大模型是黑盒，观察其"连接模式"比数参数更重要。注：救火应急时请用还原论。</text>
+
+
+  <!-- ================= 右侧便签：核心金句 ================= -->
+  <g filter="url(#handDrawn)" transform="translate(1050, 150) rotate(2)">
+    <!-- 阴影 -->
+    <rect x="5" y="5" width="280" height="220" fill="#cbd5e0" opacity="0.5"/>
+    <!-- 便签纸 -->
+    <rect x="0" y="0" width="280" height="220" fill="#fefcbf" stroke="#d69e2e" stroke-width="1"/>
+    <!-- 胶带 -->
+    <rect x="100" y="-10" width="80" height="25" fill="#e2e8f0" opacity="0.8" transform="rotate(-3)"/>
+    
+    <text x="140" y="45" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#975a16" font-weight="bold">💡 顶级洞见</text>
+    
+    <text x="20" y="85" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" filter="url(#ink)">"你以为你在看代码，</text>
+    <text x="20" y="115" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" filter="url(#ink)">其实你在看系统。</text>
+    
+    <text x="20" y="155" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" filter="url(#ink)">所有的混乱，都是因为</text>
+    <text x="20" y="185" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" filter="url(#ink)">你只看到了零件，</text>
+    <text x="20" y="215" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#c0392b" font-weight="bold" filter="url(#ink)">却没看到它们之间的线。"</text>
+  </g>
+
+  <!-- ================= 右侧便签：技术 vs 社会 ================= -->
+  <g filter="url(#handDrawn)" transform="translate(1060, 450) rotate(-1)">
+    <rect x="5" y="5" width="260" height="180" fill="#cbd5e0" opacity="0.5"/>
+    <rect x="0" y="0" width="260" height="180" fill="#e6fffa" stroke="#38a169" stroke-width="1"/>
+    <!-- 图钉 -->
+    <circle cx="130" cy="15" r="6" fill="#c53030"/>
+    <circle cx="128" cy="13" r="2" fill="#fff" opacity="0.6"/>
+    
+    <text x="130" y="45" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#276749" font-weight="bold">技术系统 vs 社会系统</text>
+    
+    <text x="20" y="80" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#1a3a5c" filter="url(#ink)">编程：编译器会告诉你错在哪</text>
+    <text x="20" y="110" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#1a3a5c" filter="url(#ink)">管理：你永远不知道真正错在哪</text>
+    
+    <text x="20" y="145" font-family="KaiTi, STKaiti, serif" font-size="13" fill="#718096" filter="url(#ink)">因为社会系统中的人会：</text>
+    <text x="20" y="165" font-family="KaiTi, STKaiti, serif" font-size="13" fill="#c0392b" filter="url(#ink)">撒谎、自适应、目的不明确</text>
+  </g>
+
+  <!-- 底部页码 -->
+  <text x="700" y="970" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="12" fill="#a0aec0">
+    12.1 系统的本质 · 程序员AI视角下的底层思维模型
+  </text>
+
+</svg>

@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000">
+  <defs>
+    <!-- 纸张纹理与光照 -->
+    <filter id="paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#fdfbf7" surfaceScale="1.5" result="light">
+        <feDistantLight azimuth="60" elevation="50"/>
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="light" mode="multiply"/>
+    </filter>
+    
+    <!-- 手绘线条抖动效果 -->
+    <filter id="handDrawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="3" result="turbulence"/>
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- 墨水晕染效果 -->
+    <filter id="ink" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- 荧光笔高亮效果 -->
+    <linearGradient id="highlighter" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#fef08a" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0.3"/>
+    </linearGradient>
+    
+    <!-- 蓝色荧光笔 -->
+    <linearGradient id="blueHighlighter" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#bee3f8" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#bee3f8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#bee3f8" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1400" height="1000" fill="#fdfbf7" filter="url(#paper)"/>
+  
+  <!-- 笔记本点阵背景 (Dot Grid) -->
+  <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#e2e0d8"/>
+  </pattern>
+  <rect width="1400" height="1000" fill="url(#dots)"/>
+
+  <!-- ================= 顶部标题 ================= -->
+  <g filter="url(#handDrawn)">
+    <path d="M 450 60 Q 700 40 950 60" fill="none" stroke="#1a3a5c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 460 68 Q 700 50 940 68" fill="none" stroke="#1a3a5c" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <text x="700" y="45" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="36" fill="#1a3a5c" font-weight="bold" filter="url(#ink)" letter-spacing="4">
+    供求模型：找到真正稀缺的那一方
+  </text>
+  <text x="700" y="85" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#4a5568" filter="url(#ink)">
+    商业世界的第一性原理 —— 谁稀缺，谁就有权力
+  </text>
+
+  <!-- ================= 根节点 (左侧) ================= -->
+  <g filter="url(#handDrawn)">
+    <!-- 荧光笔高亮底色 -->
+    <rect x="45" y="465" width="210" height="70" rx="15" fill="url(#highlighter)" transform="rotate(-2, 150, 500)"/>
+    <!-- 手绘边框 -->
+    <rect x="40" y="460" width="220" height="80" rx="15" fill="none" stroke="#1a3a5c" stroke-width="3" transform="rotate(-1, 150, 500)"/>
+    <rect x="43" y="463" width="214" height="74" rx="12" fill="none" stroke="#1a3a5c" stroke-width="1" opacity="0.5" transform="rotate(-1, 150, 500)"/>
+  </g>
+  <text x="150" y="500" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="26" fill="#1a3a5c" font-weight="bold" filter="url(#ink)">
+    供求模型
+  </text>
+  <text x="150" y="525" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#c0392b" filter="url(#ink)">
+    (你有多难被替代？)
+  </text>
+
+  <!-- ================= 分支 1: 核心原理 (Top) ================= -->
+  <g filter="url(#handDrawn)" fill="none" stroke="#2c5282" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 260 500 C 320 500, 320 180, 380 180"/>
+  </g>
+  <g filter="url(#handDrawn)">
+    <rect x="380" y="155" width="140" height="50" rx="8" fill="#fff" stroke="#2c5282" stroke-width="2"/>
+  </g>
+  <text x="450" y="187" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#2c5282" font-weight="bold">1. 核心原理</text>
+
+  <!-- 1.1 -->
+  <path d="M 520 180 C 550 180, 550 130, 580 130" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="590" y="135" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#c0392b" font-weight="bold">议价权法则：</tspan>供不应求 → 卖方市场；供过于求 → 买方市场
+  </text>
+  <text x="590" y="158" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">商业中的所有策略，本质上都是在改变供求关系，或利用供求失衡。</text>
+
+  <!-- 1.2 -->
+  <path d="M 520 180 C 550 180, 550 210, 580 210" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="590" y="215" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#c0392b" font-weight="bold">残酷真相：</tspan>薪资不取决于代码行数，取决于替代成本
+  </text>
+  <text x="590" y="238" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">Rust比Java贵，不是因为高级，而是因为Java供给庞大，Rust极度稀缺。</text>
+
+
+  <!-- ================= 分支 2: 反常识陷阱 (Upper Mid) ================= -->
+  <g filter="url(#handDrawn)" fill="none" stroke="#d69e2e" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 260 500 C 320 500, 320 380, 380 380"/>
+  </g>
+  <g filter="url(#handDrawn)">
+    <rect x="380" y="355" width="160" height="50" rx="8" fill="#fff" stroke="#d69e2e" stroke-width="2"/>
+  </g>
+  <text x="460" y="387" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#b7791f" font-weight="bold">2. 反常识陷阱</text>
+
+  <!-- 2.1 -->
+  <path d="M 540 380 C 570 380, 570 310, 600 310" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="305" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#d69e2e" font-weight="bold">① 越热门，越危险：</tspan>供给涌入快于需求增长
+  </text>
+  <text x="610" y="328" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">案例：百模大战。看到需求旺盛而涌入，往往成为过剩供给的一部分。</text>
+
+  <!-- 2.2 -->
+  <path d="M 540 380 C 570 380, 570 380, 600 380" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="375" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#d69e2e" font-weight="bold">② 稀缺 ≠ 高价值：</tspan>必须建立在持续增长的需求上
+  </text>
+  <text x="610" y="398" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">案例：精通COBOL语言/Flash大师。在需求萎缩的领域追求极致，等于在泰坦尼克号抢头等舱。</text>
+
+  <!-- 2.3 -->
+  <path d="M 540 380 C 570 380, 570 450, 600 450" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="445" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#d69e2e" font-weight="bold">③ 供给过剩有时有利：</tspan>熬过出清期即垄断
+  </text>
+  <text x="610" y="468" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">案例：AWS云服务。用规模效应和持久战熬死对手，占据整个市场。</text>
+
+
+  <!-- ================= 分支 3: 实操方法论 (Lower Mid) ================= -->
+  <g filter="url(#handDrawn)" fill="none" stroke="#38a169" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 260 500 C 320 500, 320 620, 380 620"/>
+  </g>
+  <g filter="url(#handDrawn)">
+    <rect x="380" y="595" width="160" height="50" rx="8" fill="#fff" stroke="#38a169" stroke-width="2"/>
+  </g>
+  <text x="460" y="627" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#2f855a" font-weight="bold">3. 实操方法论</text>
+
+  <!-- 3.1 矩阵 -->
+  <path d="M 540 620 C 570 620, 570 550, 600 550" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="545" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#38a169" font-weight="bold">工具一：稀缺性矩阵</tspan> (高需求+低供给 = 蓝海区)
+  </text>
+  <text x="610" y="568" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">评估技能组合：蓝海(全力投入)、红海(差异化)、陷阱(撤退)、死海(止损)。</text>
+
+  <!-- 3.2 雷达图 -->
+  <path d="M 540 620 C 570 620, 570 620, 600 620" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="615" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#38a169" font-weight="bold">工具二：稀缺性雷达图</tspan> (多维竞争力)
+  </text>
+  <text x="610" y="638" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">技术深度 + 业务理解 + 沟通表达 + 学习能力。组合点是AI最难替代的区域。</text>
+
+  <!-- 3.3 扫描清单 -->
+  <path d="M 540 620 C 570 620, 570 690, 600 690" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="610" y="685" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#38a169" font-weight="bold">工具三：供需缺口扫描</tspan> (寻找交叉点)
+  </text>
+  <text x="610" y="708" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">寻找"需求增长&gt;50%"且"供给增长&lt;20%"的交叉点，提前6个月布局。</text>
+
+
+  <!-- ================= 分支 4: AI时代与边界 (Bottom) ================= -->
+  <g filter="url(#handDrawn)" fill="none" stroke="#805ad5" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 260 500 C 320 500, 320 840, 380 840"/>
+  </g>
+  <g filter="url(#handDrawn)">
+    <rect x="380" y="815" width="180" height="50" rx="8" fill="#fff" stroke="#805ad5" stroke-width="2"/>
+  </g>
+  <text x="470" y="847" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#553c9a" font-weight="bold">4. AI时代与边界</text>
+
+  <!-- 4.1 -->
+  <path d="M 560 840 C 590 840, 590 770, 620 770" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="630" y="765" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#805ad5" font-weight="bold">AI时代的供给革命：</tspan>边际成本归零
+  </text>
+  <text x="630" y="788" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">初级技能(HTML/基础SQL)过剩化；高阶能力(定义问题/架构设计)稀缺化。</text>
+
+  <!-- 4.2 -->
+  <path d="M 560 840 C 590 840, 590 840, 620 840" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="630" y="835" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#805ad5" font-weight="bold">正确姿势：</tspan>不拼供给量，拼稀缺价值
+  </text>
+  <text x="630" y="858" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">利用AI提升效率，把时间用来构建AI无法轻易模拟的复杂能力。</text>
+
+  <!-- 4.3 -->
+  <path d="M 560 840 C 590 840, 590 910, 620 910" fill="none" stroke="#4a5568" stroke-width="1.5" filter="url(#handDrawn)"/>
+  <text x="630" y="905" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#1a3a5c" filter="url(#ink)">
+    <tspan fill="#805ad5" font-weight="bold">模型失效边界：</tspan>四种特殊场景
+  </text>
+  <text x="630" y="928" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" filter="url(#ink)">垄断市场、非理性泡沫(投机)、公共品领域(搭便车)、极端贫困(无有效需求)。</text>
+
+
+  <!-- ================= 右侧便签：核心金句 ================= -->
+  <g filter="url(#handDrawn)" transform="translate(1080, 150) rotate(3)">
+    <!-- 阴影 -->
+    <rect x="5" y="5" width="280" height="220" fill="#cbd5e0" opacity="0.5"/>
+    <!-- 便签纸 -->
+    <rect x="0" y="0" width="280" height="220" fill="#fefcbf" stroke="#d69e2e" stroke-width="1"/>
+    <!-- 胶带 -->
+    <rect x="100" y="-10" width="80" height="25" fill="#e2e8f0" opacity="0.8" transform="rotate(-3)"/>
+    
+    <text x="140" y="45" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="18" fill="#975a16" font-weight="bold">💡 顶级洞见</text>
+    
+    <text x="20" y="85" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" filter="url(#ink)">"稀缺性，是你在这个</text>
+    <text x="20" y="115" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" filter="url(#ink)">市场上的真正货币。</text>
+    
+    <text x="20" y="155" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" filter="url(#ink)">所有的努力，如果不能</text>
+    <text x="20" y="185" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#1a3a5c" filter="url(#ink)">转化为稀缺性，都只是</text>
+    <text x="20" y="215" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#c0392b" font-weight="bold" filter="url(#ink)">在低水平的存量中内耗。"</text>
+  </g>
+
+  <!-- ================= 右侧便签：矩阵图示 ================= -->
+  <g filter="url(#handDrawn)" transform="translate(1080, 450) rotate(-2)">
+    <rect x="5" y="5" width="260" height="200" fill="#cbd5e0" opacity="0.5"/>
+    <rect x="0" y="0" width="260" height="200" fill="#e6fffa" stroke="#38a169" stroke-width="1"/>
+    <!-- 图钉 -->
+    <circle cx="130" cy="15" r="6" fill="#c53030"/>
+    <circle cx="128" cy="13" r="2" fill="#fff" opacity="0.6"/>
+    
+    <text x="130" y="45" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="16" fill="#276749" font-weight="bold">稀缺性矩阵</text>
+    
+    <!-- 简易矩阵图 -->
+    <line x1="40" y1="120" x2="220" y2="120" stroke="#4a5568" stroke-width="1.5"/>
+    <line x1="130" y1="70" x2="130" y2="170" stroke="#4a5568" stroke-width="1.5"/>
+    
+    <text x="130" y="60" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="12" fill="#4a5568">高需求</text>
+    <text x="130" y="185" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="12" fill="#4a5568">低需求</text>
+    <text x="30" y="125" text-anchor="end" font-family="KaiTi, STKaiti, serif" font-size="12" fill="#4a5568">高供给</text>
+    <text x="230" y="125" text-anchor="start" font-family="KaiTi, STKaiti, serif" font-size="12" fill="#4a5568">低供给</text>
+    
+    <text x="85" y="100" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#c53030" font-weight="bold">红海区</text>
+    <text x="175" y="100" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#d69e2e" font-weight="bold">陷阱区</text>
+    <text x="85" y="150" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#2b6cb0" font-weight="bold">蓝海区</text>
+    <text x="175" y="150" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="14" fill="#718096" font-weight="bold">死海区</text>
+  </g>
+
+  <!-- 底部页码 -->
+  <text x="700" y="970" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="12" fill="#a0aec0">
+    15.1 供求模型 · 程序员AI视角下的底层思维模型
+  </text>
+
+</svg>

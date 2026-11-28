@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1060 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.04"/>
+    </pattern>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0621" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect fill="#0d0621" width="1060" height="600"/>
+  <rect fill="url(#bgGlow)" width="1060" height="600"/>
+  <rect fill="url(#grid)" width="1060" height="600"/>
+  <text x="530" y="60" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="36" font-weight="900" fill="#ffffff" text-anchor="middle">AI任务成功率分类</text>
+  <text x="530" y="90" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="14" fill="#a855f7" text-anchor="middle">不是问"AI能不能做"，而是问"成功率是多少"</text>
+  <g transform="translate(100, 150)">
+    <rect x="0" y="0" width="280" height="140" rx="8" fill="rgba(6,182,212,0.15)" stroke="#06b6d4" stroke-width="2"/>
+    <text x="140" y="40" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#06b6d4" text-anchor="middle">第一类</text>
+    <text x="140" y="70" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">简单规则检查</text>
+    <text x="140" y="95" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="14" fill="rgba(255,255,255,0.7)" text-anchor="middle">成功率 95%</text>
+    <text x="140" y="120" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="12" fill="rgba(255,255,255,0.5)" text-anchor="middle">全部交给AI</text>
+  </g>
+  <g transform="translate(390, 150)">
+    <rect x="0" y="0" width="280" height="140" rx="8" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+    <text x="140" y="40" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#f59e0b" text-anchor="middle">第二类</text>
+    <text x="140" y="70" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">中等复杂度</text>
+    <text x="140" y="95" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="14" fill="rgba(255,255,255,0.7)" text-anchor="middle">成功率 70%</text>
+    <text x="140" y="120" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="12" fill="rgba(255,255,255,0.5)" text-anchor="middle">AI初筛 + 人工复核</text>
+  </g>
+  <g transform="translate(680, 150)">
+    <rect x="0" y="0" width="280" height="140" rx="8" fill="rgba(244,63,94,0.15)" stroke="#f43f5e" stroke-width="2"/>
+    <text x="140" y="40" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#f43f5e" text-anchor="middle">第三类</text>
+    <text x="140" y="70" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle">复杂逻辑问题</text>
+    <text x="140" y="95" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="14" fill="rgba(255,255,255,0.7)" text-anchor="middle">成功率 30%</text>
+    <text x="140" y="120" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="12" fill="rgba(255,255,255,0.5)" text-anchor="middle">人工为主 + AI辅助</text>
+  </g>
+  <g transform="translate(100, 350)">
+    <rect x="0" y="0" width="860" height="150" rx="8" fill="rgba(168,85,247,0.1)" stroke="#a855f7" stroke-width="1"/>
+    <text x="430" y="40" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">实施效果</text>
+    <text x="430" y="75" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="14" fill="rgba(255,255,255,0.8)" text-anchor="middle">效率提升3倍，同时保持准确性</text>
+    <text x="430" y="110" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="13" fill="#a855f7" text-anchor="middle">把AI当作概率分布的采样器，而不是确定性的答案机器</text>
+  </g>
+  <text x="530" y="540" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif" font-size="14" fill="rgba(255,255,255,0.5)" text-anchor="middle">AI时代的核心技能：概率直觉</text>
+</svg>

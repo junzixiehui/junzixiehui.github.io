@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.04"/>
+    </pattern>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0621" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1060" height="600" fill="#0d0621"/>
+  <rect width="1060" height="600" fill="url(#bgGlow)"/>
+  <rect width="1060" height="600" fill="url(#grid)"/>
+  
+  <!-- 标题 -->
+  <text x="530" y="48" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">六类核心资源</text>
+  <text x="530" y="80" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="rgba(255,255,255,0.55)" text-anchor="middle">资源是实现目标所需的任何东西 — 理解约束的第一步是识别资源类型</text>
+  
+  <!-- 中心圆 -->
+  <g transform="translate(530, 320)">
+    <circle cx="0" cy="0" r="60" fill="rgba(168,85,247,0.2)" stroke="#a855f7" stroke-width="3" filter="url(#glow)"/>
+    <text x="0" y="6" font-family="PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#a855f7" text-anchor="middle">资源</text>
+    <text x="0" y="28" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">约束条件</text>
+  </g>
+  
+  <!-- 六类资源卡片 -->
+  <!-- 时间 -->
+  <g transform="translate(80, 130)">
+    <rect x="0" y="0" width="150" height="140" rx="12" fill="rgba(34,197,94,0.1)" stroke="rgba(34,197,94,0.4)" stroke-width="1.5"/>
+    <text x="75" y="35" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#22c55e" text-anchor="middle">⏱ 时间</text>
+    <text x="75" y="65" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">唯一不可再生</text>
+    <text x="75" y="85" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">价值非线性</text>
+    <text x="75" y="105" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">可换取其他资源</text>
+  </g>
+  
+  <!-- 空间 -->
+  <g transform="translate(260, 130)">
+    <rect x="0" y="0" width="150" height="140" rx="12" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.4)" stroke-width="1.5"/>
+    <text x="75" y="35" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#06b6d4" text-anchor="middle">💾 空间</text>
+    <text x="75" y="65" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">存储资源</text>
+    <text x="75" y="85" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">可复用可耗尽</text>
+    <text x="75" y="105" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">内存/硬盘/数据库</text>
+  </g>
+  
+  <!-- 计算 -->
+  <g transform="translate(650, 130)">
+    <rect x="0" y="0" width="150" height="140" rx="12" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.4)" stroke-width="1.5"/>
+    <text x="75" y="35" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#f59e0b" text-anchor="middle">⚙️ 计算</text>
+    <text x="75" y="65" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">信息处理能力</text>
+    <text x="75" y="85" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">延迟 vs 吞吐</text>
+    <text x="75" y="105" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">AI时代的核心生产资料</text>
+  </g>
+  
+  <!-- 信息 -->
+  <g transform="translate(830, 130)">
+    <rect x="0" y="0" width="150" height="140" rx="12" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.4)" stroke-width="1.5"/>
+    <text x="75" y="35" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#a855f7" text-anchor="middle">📊 信息</text>
+    <text x="75" y="65" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">减少不确定性</text>
+    <text x="75" y="85" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">信息过载悖论</text>
+    <text x="75" y="105" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">筛选&gt;获取</text>
+  </g>
+  
+  <!-- 人力 -->
+  <g transform="translate(260, 360)">
+    <rect x="0" y="0" width="150" height="140" rx="12" fill="rgba(244,63,94,0.1)" stroke="rgba(244,63,94,0.4)" stroke-width="1.5"/>
+    <text x="75" y="35" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#f43f5e" text-anchor="middle">👥 人力</text>
+    <text x="75" y="65" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">数量 + 素质</text>
+    <text x="75" y="85" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">唯一具有主动性</text>
+    <text x="75" y="105" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">最难预测管理</text>
+  </g>
+  
+  <!-- 财力 -->
+  <g transform="translate(650, 360)">
+    <rect x="0" y="0" width="150" height="140" rx="12" fill="rgba(234,179,8,0.1)" stroke="rgba(234,179,8,0.4)" stroke-width="1.5"/>
+    <text x="75" y="35" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#eab308" text-anchor="middle">💰 财力</text>
+    <text x="75" y="65" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">通用等价物</text>
+    <text x="75" y="85" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">可换取其他资源</text>
+    <text x="75" y="105" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.5)" text-anchor="middle">但买不到时机</text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="155" y1="200" x2="480" y2="290" stroke="rgba(34,197,94,0.3)" stroke-width="1.5"/>
+  <line x1="335" y1="200" x2="500" y2="290" stroke="rgba(6,182,212,0.3)" stroke-width="1.5"/>
+  <line x1="725" y1="200" x2="560" y2="290" stroke="rgba(245,158,11,0.3)" stroke-width="1.5"/>
+  <line x1="905" y1="200" x2="580" y2="290" stroke="rgba(168,85,247,0.3)" stroke-width="1.5"/>
+  <line x1="335" y1="360" x2="520" y2="350" stroke="rgba(244,63,94,0.3)" stroke-width="1.5"/>
+  <line x1="725" y1="360" x2="540" y2="350" stroke="rgba(234,179,8,0.3)" stroke-width="1.5"/>
+  
+  <!-- 底部关键洞察 -->
+  <g transform="translate(130, 530)">
+    <rect x="0" y="0" width="800" height="55" rx="12" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.4)" stroke-width="1"/>
+    <text x="400" y="22" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#a855f7" text-anchor="middle">资源之间可以相互替代</text>
+    <text x="400" y="45" font-family="PingFang SC, sans-serif" font-size="13" fill="rgba(255,255,255,0.8)" text-anchor="middle">用钱买时间 · 用空间换时间 · 用时间换空间</text>
+  </g>
+  
+</svg>

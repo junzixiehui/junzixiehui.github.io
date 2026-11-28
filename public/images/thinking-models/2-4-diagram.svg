@@ -1,0 +1,126 @@
+<svg viewBox="0 0 1060 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.05"/>
+    </pattern>
+    <linearGradient id="spotlightGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="cyanGlow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#4ecdc4"/>
+    </marker>
+  </defs>
+
+  <!-- 背景层 -->
+  <rect fill="#0d1f1a" width="1060" height="600"/>
+  <rect fill="url(#grid)" width="1060" height="600"/>
+
+  <!-- 背景水印 -->
+  <text x="530" y="320" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="120" font-weight="900" fill="rgba(255,255,255,0.04)" text-anchor="middle">LPDA</text>
+
+  <!-- 中心发光圆环 -->
+  <circle cx="530" cy="300" r="160" fill="none" stroke="#4ecdc4" stroke-width="1" opacity="0.2"/>
+  <circle cx="530" cy="300" r="140" fill="none" stroke="#4ecdc4" stroke-width="2" opacity="0.3" filter="url(#cyanGlow)"/>
+
+  <!-- 四阶段节点位置计算：圆上均匀分布 -->
+  <!-- L: 12点方向 (530, 140) -->
+  <!-- P: 3点方向 (690, 300) -->
+  <!-- D: 6点方向 (530, 460) -->
+  <!-- A: 9点方向 (370, 300) -->
+
+  <!-- 连接线（大圆） -->
+  <circle cx="530" cy="300" r="110" fill="none" stroke="#4ecdc4" stroke-width="2"
+          stroke-dasharray="8 4" opacity="0.4"/>
+
+  <!-- 箭头标记（顺时针方向） -->
+  <path d="M 530 190 A 110 110 0 0 1 640 300" fill="none" stroke="#4ecdc4"
+        stroke-width="3" opacity="0.8" marker-end="url(#arrowCyan)"/>
+  <path d="M 640 300 A 110 110 0 0 1 530 410" fill="none" stroke="#4ecdc4"
+        stroke-width="3" opacity="0.8" marker-end="url(#arrowCyan)"/>
+  <path d="M 530 410 A 110 110 0 0 1 420 300" fill="none" stroke="#4ecdc4"
+        stroke-width="3" opacity="0.8" marker-end="url(#arrowCyan)"/>
+  <path d="M 420 300 A 110 110 0 0 1 530 190" fill="none" stroke="#4ecdc4"
+        stroke-width="3" opacity="0.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- L - Learn -->
+  <g transform="translate(530, 175)">
+    <circle r="35" fill="rgba(78,205,196,0.15)" stroke="#4ecdc4" stroke-width="2" filter="url(#cyanGlow)"/>
+    <text y="2" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="28" font-weight="700" fill="#4ecdc4" text-anchor="middle">L</text>
+    <text y="60" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Learn</text>
+    <text y="78" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.6)" text-anchor="middle">系统学习</text>
+  </g>
+
+  <!-- P - Practice -->
+  <g transform="translate(665, 300)">
+    <circle r="35" fill="rgba(78,205,196,0.15)" stroke="#4ecdc4" stroke-width="2" filter="url(#cyanGlow)"/>
+    <text y="2" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="28" font-weight="700" fill="#4ecdc4" text-anchor="middle">P</text>
+    <text y="60" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Practice</text>
+    <text y="78" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.6)" text-anchor="middle">实际应用</text>
+  </g>
+
+  <!-- D - Discuss -->
+  <g transform="translate(530, 425)">
+    <circle r="35" fill="rgba(78,205,196,0.15)" stroke="#4ecdc4" stroke-width="2" filter="url(#cyanGlow)"/>
+    <text y="2" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="28" font-weight="700" fill="#4ecdc4" text-anchor="middle">D</text>
+    <text y="60" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Discuss</text>
+    <text y="78" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.6)" text-anchor="middle">讨论暴露盲点</text>
+  </g>
+
+  <!-- A - Act -->
+  <g transform="translate(395, 300)">
+    <circle r="35" fill="rgba(240,192,64,0.2)" stroke="#f0c040" stroke-width="2" filter="url(#cyanGlow)"/>
+    <text y="2" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="28" font-weight="700" fill="#f0c040" text-anchor="middle">A</text>
+    <text y="60" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Act</text>
+    <text y="78" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.6)" text-anchor="middle">行动决策</text>
+  </g>
+
+  <!-- 中心文字 -->
+  <text x="530" y="295" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle" opacity="0.9">模型学习</text>
+  <text x="530" y="315" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="12" fill="rgba(255,255,255,0.5)" text-anchor="middle">闭环系统</text>
+
+  <!-- 主标题 -->
+  <text x="80" y="80" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="48" font-weight="900" fill="#ffffff">LPDA</text>
+  <text x="80" y="115" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="20" fill="#4ecdc4">学习法</text>
+
+  <!-- 右侧说明 -->
+  <g transform="translate(850, 220)">
+    <rect x="0" y="0" width="160" height="140" rx="8" fill="rgba(255,255,255,0.05)" stroke="#4ecdc4" stroke-width="1" opacity="0.8"/>
+    <text x="80" y="35" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">循环原则</text>
+    <text x="80" y="60" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">学习 → 练习 → 讨论 → 行动</text>
+    <text x="80" y="85" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">行动带来反馈</text>
+    <text x="80" y="110" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">反馈修正模型</text>
+  </g>
+
+  <!-- 底部强调 -->
+  <text x="530" y="540" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="14" fill="rgba(255,255,255,0.5)" text-anchor="middle">应用是检验理解的唯一标准 · 教学是最好的学习</text>
+</svg>

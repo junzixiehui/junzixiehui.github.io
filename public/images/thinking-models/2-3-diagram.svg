@@ -1,0 +1,141 @@
+<svg viewBox="0 0 1060 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.04"/>
+    </pattern>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0621" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aiBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="humanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="purpleGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景层 -->
+  <rect fill="#0d0621" width="1060" height="600"/>
+  <rect fill="url(#bgGlow)" width="1060" height="600"/>
+  <rect fill="url(#grid)" width="1060" height="600"/>
+
+  <!-- 主标题 -->
+  <text x="530" y="60" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="36" font-weight="900" fill="#ffffff" text-anchor="middle">AI时代的认知分工</text>
+  <text x="530" y="90" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="14" fill="rgba(255,255,255,0.5)" text-anchor="middle">人类的核心竞争力在智慧层</text>
+
+  <!-- 中央分割线 -->
+  <line x1="530" y1="130" x2="530" y2="480" stroke="#a855f7" stroke-width="1" opacity="0.3"/>
+
+  <!-- 左侧：AI -->
+  <text x="320" y="140" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="24" font-weight="700" fill="#06b6d4" text-anchor="middle">AI 人工智能</text>
+
+  <!-- AI - 数据层 (95%) -->
+  <g transform="translate(120, 180)">
+    <text x="0" y="15" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.7)">数据层</text>
+    <rect x="0" y="25" width="380" height="24" rx="4" fill="rgba(6,182,212,0.15)" stroke="#06b6d4" stroke-width="1"/>
+    <rect x="0" y="25" width="361" height="24" rx="4" fill="url(#aiBar)" opacity="0.9"/>
+    <text x="370" y="42" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" font-weight="600" fill="#06b6d4" text-anchor="end">超强</text>
+  </g>
+
+  <!-- AI - 信息层 (85%) -->
+  <g transform="translate(120, 240)">
+    <text x="0" y="15" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.7)">信息层</text>
+    <rect x="0" y="25" width="380" height="24" rx="4" fill="rgba(6,182,212,0.15)" stroke="#06b6d4" stroke-width="1"/>
+    <rect x="0" y="25" width="323" height="24" rx="4" fill="url(#aiBar)" opacity="0.9"/>
+    <text x="370" y="42" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" font-weight="600" fill="#06b6d4" text-anchor="end">擅长</text>
+  </g>
+
+  <!-- AI - 知识层 (40%) -->
+  <g transform="translate(120, 300)">
+    <text x="0" y="15" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.7)">知识层</text>
+    <rect x="0" y="25" width="380" height="24" rx="4" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1"/>
+    <rect x="0" y="25" width="152" height="24" rx="4" fill="rgba(245,158,11,0.7)" opacity="0.9"/>
+    <text x="370" y="42" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" font-weight="600" fill="#f59e0b" text-anchor="end">有限</text>
+  </g>
+
+  <!-- AI - 智慧层 (10%) -->
+  <g transform="translate(120, 360)">
+    <text x="0" y="15" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.7)">智慧层</text>
+    <rect x="0" y="25" width="380" height="24" rx="4" fill="rgba(244,63,94,0.15)" stroke="#f43f5e" stroke-width="1"/>
+    <rect x="0" y="25" width="38" height="24" rx="4" fill="rgba(244,63,94,0.7)" opacity="0.9"/>
+    <text x="370" y="42" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" font-weight="600" fill="#f43f5e" text-anchor="end">无</text>
+  </g>
+
+  <!-- 右侧：人类 -->
+  <text x="740" y="140" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="24" font-weight="700" fill="#a855f7" text-anchor="middle">人类 Human</text>
+
+  <!-- 人类 - 数据层 (30%) -->
+  <g transform="translate(560, 180)">
+    <text x="0" y="15" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.7)">数据层</text>
+    <rect x="0" y="25" width="380" height="24" rx="4" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="1"/>
+    <rect x="0" y="25" width="114" height="24" rx="4" fill="url(#humanBar)" opacity="0.9"/>
+    <text x="370" y="42" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" font-weight="600" fill="#a855f7" text-anchor="end">弱</text>
+  </g>
+
+  <!-- 人类 - 信息层 (60%) -->
+  <g transform="translate(560, 240)">
+    <text x="0" y="15" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.7)">信息层</text>
+    <rect x="0" y="25" width="380" height="24" rx="4" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="1"/>
+    <rect x="0" y="25" width="228" height="24" rx="4" fill="url(#humanBar)" opacity="0.9"/>
+    <text x="370" y="42" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" font-weight="600" fill="#a855f7" text-anchor="end">一般</text>
+  </g>
+
+  <!-- 人类 - 知识层 (85%) -->
+  <g transform="translate(560, 300)">
+    <text x="0" y="15" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.7)">知识层</text>
+    <rect x="0" y="25" width="380" height="24" rx="4" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="1"/>
+    <rect x="0" y="25" width="323" height="24" rx="4" fill="url(#humanBar)" opacity="0.9"/>
+    <text x="370" y="42" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" font-weight="600" fill="#a855f7" text-anchor="end">强</text>
+  </g>
+
+  <!-- 人类 - 智慧层 (95%) -->
+  <g transform="translate(560, 360)">
+    <text x="0" y="15" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="rgba(255,255,255,0.7)">智慧层</text>
+    <rect x="0" y="25" width="380" height="24" rx="4" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="1"/>
+    <rect x="0" y="25" width="361" height="24" rx="4" fill="url(#humanBar)" filter="url(#purpleGlow)" opacity="0.95"/>
+    <text x="370" y="42" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="12" font-weight="600" fill="#ffffff" text-anchor="end">核心竞争力</text>
+  </g>
+
+  <!-- 核心结论框 -->
+  <g transform="translate(530, 440)" filter="url(#purpleGlow)">
+    <rect x="-200" y="0" width="400" height="50" rx="8" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="2"/>
+    <text x="0" y="20" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="#ffffff" text-anchor="middle">未来竞争优势：不在掌握多少知识（AI可检索）</text>
+    <text x="0" y="38" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+          font-size="13" fill="#a855f7" text-anchor="middle">而在拥有多少智慧（AI不能替代）</text>
+  </g>
+
+  <!-- 底部标注 -->
+  <text x="530" y="540" font-family="PingFang SC, Microsoft YaHei, -apple-system, sans-serif"
+        font-size="13" fill="rgba(255,255,255,0.4)" text-anchor="middle">数据来源：基于GPT-4等当前大语言模型的能力评估</text>
+</svg>

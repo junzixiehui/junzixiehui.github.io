@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.04"/>
+    </pattern>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0621" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1060" height="600" fill="#0d0621"/>
+  <rect width="1060" height="600" fill="url(#bgGlow)"/>
+  <rect width="1060" height="600" fill="url(#grid)"/>
+  
+  <!-- 标题 -->
+  <text x="530" y="48" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">四策协同：构建系统韧性</text>
+  <text x="530" y="80" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="rgba(255,255,255,0.55)" text-anchor="middle">四层保护层层递进，把故障控制在有限范围内</text>
+  
+  <!-- 外部攻击/流量 -->
+  <g transform="translate(80, 180)">
+    <rect x="0" y="0" width="120" height="100" rx="10" fill="rgba(244,63,94,0.15)" stroke="#f43f5e" stroke-width="2"/>
+    <text x="60" y="40" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#f43f5e" text-anchor="middle">外部请求</text>
+    <text x="60" y="65" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">不可预测</text>
+    <text x="60" y="82" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">流量冲击</text>
+  </g>
+  
+  <!-- 箭头 -->
+  <g transform="translate(210, 220)">
+    <line x1="0" y1="10" x2="60" y2="10" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+    <polygon points="60,10 50,5 50,15" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  
+  <!-- 四层防线 -->
+  <g transform="translate(290, 110)">
+    <!-- 第一道防线：限流 -->
+    <rect x="0" y="0" width="160" height="85" rx="8" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+    <text x="80" y="25" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#f59e0b" text-anchor="middle">第一道防线</text>
+    <text x="80" y="48" font-family="PingFang SC, sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">🚦 限流</text>
+    <text x="80" y="70" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="middle">控制进入系统的流量</text>
+  </g>
+  
+  <g transform="translate(290, 205)">
+    <!-- 第二道防线：隔离 -->
+    <rect x="0" y="0" width="160" height="85" rx="8" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"/>
+    <text x="80" y="25" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#22c55e" text-anchor="middle">第二道防线</text>
+    <text x="80" y="48" font-family="PingFang SC, sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">🛡️ 隔离</text>
+    <text x="80" y="70" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="middle">限制故障影响范围</text>
+  </g>
+  
+  <g transform="translate(290, 300)">
+    <!-- 第三道防线：熔断 -->
+    <rect x="0" y="0" width="160" height="85" rx="8" fill="rgba(244,63,94,0.15)" stroke="#f43f5e" stroke-width="2"/>
+    <text x="80" y="25" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#f43f5e" text-anchor="middle">第三道防线</text>
+    <text x="80" y="48" font-family="PingFang SC, sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">🔌 熔断</text>
+    <text x="80" y="70" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="middle">依赖故障时快速失败</text>
+  </g>
+  
+  <g transform="translate(290, 395)">
+    <!-- 内部保护：加锁 -->
+    <rect x="0" y="0" width="160" height="85" rx="8" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="2"/>
+    <text x="80" y="25" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#a855f7" text-anchor="middle">内部保护</text>
+    <text x="80" y="48" font-family="PingFang SC, sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">🔒 加锁</text>
+    <text x="80" y="70" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.6)" text-anchor="middle">确保并发数据一致性</text>
+  </g>
+  
+  <!-- 箭头到核心系统 -->
+  <g transform="translate(460, 220)">
+    <line x1="0" y1="10" x2="60" y2="10" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+    <polygon points="60,10 50,5 50,15" fill="rgba(255,255,255,0.4)"/>
+  </g>
+  
+  <!-- 核心系统 -->
+  <g transform="translate(540, 160)">
+    <rect x="0" y="0" width="200" height="150" rx="12" fill="url(#shieldGrad)" stroke="#22c55e" stroke-width="3" filter="url(#glow)"/>
+    <text x="100" y="50" font-family="PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#22c55e" text-anchor="middle">核心系统</text>
+    <text x="100" y="80" font-family="PingFang SC, sans-serif" font-size="12" fill="rgba(255,255,255,0.7)" text-anchor="middle">被保护的业务逻辑</text>
+    <text x="100" y="105" font-family="PingFang SC, sans-serif" font-size="11" fill="rgba(255,255,255,0.5)" text-anchor="middle">四层保护，层层递进</text>
+  </g>
+  
+  <!-- 右侧：故障案例 -->
+  <g transform="translate(770, 110)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="rgba(244,63,94,0.08)" stroke="rgba(244,63,94,0.3)" stroke-width="1.5"/>
+    <text x="125" y="30" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#f43f5e" text-anchor="middle">⚠️ 真实故障案例</text>
+    <line x1="15" y1="45" x2="235" y2="45" stroke="rgba(244,63,94,0.3)" stroke-width="1"/>
+    
+    <g transform="translate(15, 60)">
+      <text x="110" y="0" font-family="PingFang SC, sans-serif" font-size="11" font-weight="600" fill="#f43f5e" text-anchor="middle">缺乏保护的后果</text>
+      
+      <rect x="0" y="15" width="220" height="45" rx="6" fill="rgba(244,63,94,0.1)" stroke="rgba(244,63,94,0.3)" stroke-width="1"/>
+      <text x="110" y="32" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle">第三方服务响应变慢</text>
+      <text x="110" y="48" font-family="PingFang SC, sans-serif" font-size="9" fill="rgba(255,255,255,0.6)" text-anchor="middle">共享线程池被占满</text>
+      
+      <rect x="0" y="70" width="220" height="45" rx="6" fill="rgba(244,63,94,0.1)" stroke="rgba(244,63,94,0.3)" stroke-width="1"/>
+      <text x="110" y="87" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle">新请求无法处理</text>
+      <text x="110" y="103" font-family="PingFang SC, sans-serif" font-size="9" fill="rgba(255,255,255,0.6)" text-anchor="middle">整个支付系统瘫痪</text>
+      
+      <rect x="0" y="125" width="220" height="45" rx="6" fill="rgba(244,63,94,0.15)" stroke="#f43f5e" stroke-width="1"/>
+      <text x="110" y="142" font-family="PingFang SC, sans-serif" font-size="10" fill="#f43f5e" text-anchor="middle">❌ 没有隔离 · 没有熔断</text>
+      <text x="110" y="158" font-family="PingFang SC, sans-serif" font-size="9" fill="#f43f5e" text-anchor="middle">单点故障拖垮整体</text>
+    </g>
+  </g>
+  
+  <!-- 底部：AI时代的资源保护 -->
+  <g transform="translate(40, 420)">
+    <rect x="0" y="0" width="980" height="160" rx="16" fill="rgba(168,85,247,0.08)" stroke="rgba(168,85,247,0.3)" stroke-width="1.5"/>
+    <text x="490" y="35" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#a855f7" text-anchor="middle">AI时代的资源保护挑战</text>
+    <line x1="40" y1="50" x2="940" y2="50" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+    
+    <g transform="translate(40, 70)">
+      <rect x="0" y="0" width="210" height="75" rx="8" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <text x="105" y="25" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#a855f7" text-anchor="middle">计算资源消耗巨大</text>
+      <text x="105" y="45" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">GPT-4级请求需数秒</text>
+      <text x="105" y="62" font-family="PingFang SC, sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">少量请求占满GPU</text>
+    </g>
+    
+    <g transform="translate(270, 70)">
+      <rect x="0" y="0" width="210" height="75" rx="8" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <text x="105" y="25" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#a855f7" text-anchor="middle">响应时间不确定</text>
+      <text x="105" y="45" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">简单几秒，复杂几十秒</text>
+      <text x="105" y="62" font-family="PingFang SC, sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">固定超时设置困难</text>
+    </g>
+    
+    <g transform="translate(500, 70)">
+      <rect x="0" y="0" width="210" height="75" rx="8" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <text x="105" y="25" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#a855f7" text-anchor="middle">上下文长度限制</text>
+      <text x="105" y="45" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">超长请求耗尽资源</text>
+      <text x="105" y="62" font-family="PingFang SC, sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">需按token限流</text>
+    </g>
+    
+    <g transform="translate(730, 70)">
+      <rect x="0" y="0" width="210" height="75" rx="8" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <text x="105" y="25" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#a855f7" text-anchor="middle">成本与质量权衡</text>
+      <text x="105" y="45" font-family="PingFang SC, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">按token收费易失控</text>
+      <text x="105" y="62" font-family="PingFang SC, sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">需分层限流策略</text>
+    </g>
+  </g>
+  
+</svg>

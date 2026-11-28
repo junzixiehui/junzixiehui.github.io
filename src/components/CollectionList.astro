@@ -6,11 +6,13 @@ const items = featuredOnly ? collections.filter((item) => item.featured) : colle
 <div class="catalog">
   {items.map((item) => (
     <a class="entry" href={`/collections/${item.slug}/`} style={`--cover:${item.color};--ink:${item.ink}`}>
+      {item.image ? <img class="art" src={item.image} alt="" width="1000" height="370" /> : (
       <div class="cover" aria-hidden="true">
         <span>Star Grek</span>
         <strong>{item.coverTitle.map((line) => <span>{line}</span>)}</strong>
         <span>{item.coverLine}</span>
       </div>
+      )}
       <div class="copy">
         <p class="detail">{item.detail}</p>
         <h3>{item.title}</h3>
@@ -23,6 +25,7 @@ const items = featuredOnly ? collections.filter((item) => item.featured) : colle
 <style>
   .catalog { border-top: 1px solid var(--line); }
   .entry { display:grid; grid-template-columns:minmax(10rem, .85fr) minmax(0, 1.5fr); gap:clamp(1.5rem, 5vw, 5rem); align-items:center; padding:clamp(1.25rem, 3vw, 2.5rem) 0; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
+  .art { width:100%; height:auto; display:block; }
   .cover { aspect-ratio: 1.5; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(1rem, 3vw, 2rem); background:var(--cover); color:var(--ink); transition:transform 220ms ease; }
   .cover > span { font-size:.8rem; font-weight:650; }
   .cover strong { display:grid; font-family:"Songti SC","Noto Serif CJK SC",serif; font-size:clamp(1.8rem,4vw,3.5rem); line-height:1.02; }

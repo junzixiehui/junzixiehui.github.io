@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="level1Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#0891b2;stop-opacity:0.95"/>
+    </linearGradient>
+    <linearGradient id="level2Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0.95"/>
+    </linearGradient>
+    <linearGradient id="level3Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.85"/>
+      <stop offset="100%" style="stop-color:#6d28d9;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="level4Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#5b21b6;stop-opacity:0.85"/>
+    </linearGradient>
+    <linearGradient id="level5Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:0.75"/>
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:0.8"/>
+    </linearGradient>
+    <!-- 光晕 -->
+    <filter id="glow2">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="#0d0621"/>
+
+  <!-- 金字塔层：从顶部到底部（可信度从高到低） -->
+
+  <!-- 第1层：数学（最可靠，最上） -->
+  <polygon points="400,120 450,180 350,180" fill="url(#level1Grad)" filter="url(#glow2)" stroke="rgba(6,182,212,0.5)" stroke-width="1"/>
+
+  <!-- 第2层：物理 -->
+  <polygon points="350,180 450,180 480,240 320,240" fill="url(#level2Grad)" stroke="rgba(168,85,247,0.5)" stroke-width="1"/>
+
+  <!-- 第3层：化学、工程 -->
+  <polygon points="320,240 480,240 510,300 290,300" fill="url(#level3Grad)" stroke="rgba(139,92,246,0.5)" stroke-width="1"/>
+
+  <!-- 第4层：生物、医学 -->
+  <polygon points="290,300 510,300 540,360 260,360" fill="url(#level4Grad)" stroke="rgba(124,58,237,0.5)" stroke-width="1"/>
+
+  <!-- 第5层：经济、心理、社会（最下） -->
+  <polygon points="260,360 540,360 570,420 230,420" fill="url(#level5Grad)" stroke="rgba(245,158,11,0.5)" stroke-width="1"/>
+
+  <!-- 层级标签 -->
+  <!-- 数学 -->
+  <text x="400" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">数学</text>
+
+  <!-- 物理 -->
+  <text x="400" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">物理</text>
+
+  <!-- 化学、工程 -->
+  <text x="400" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">化学 / 工程</text>
+
+  <!-- 生物、医学 -->
+  <text x="400" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">生物 / 医学</text>
+
+  <!-- 经济、心理、社会 -->
+  <text x="400" y="398" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">经济 / 心理 / 社会</text>
+
+  <!-- 可信度标签（右侧） -->
+  <text x="600" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#06b6d4" text-anchor="start" dominant-baseline="middle">极高置信度</text>
+  <text x="600" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#a855f7" text-anchor="start" dominant-baseline="middle">高置信度</text>
+  <text x="600" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#c4b5fd" text-anchor="start" dominant-baseline="middle">中等置信度</text>
+  <text x="600" y="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="400" fill="#c4b5fd" text-anchor="start" dominant-baseline="middle">较低置信度</text>
+  <text x="600" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="400" fill="#f59e0b" text-anchor="start" dominant-baseline="middle">需谨慎使用</text>
+
+  <!-- 箭头和文字 -->
+  <line x1="580" y1="160" x2="580" y2="380" stroke="rgba(168,85,247,0.4)" stroke-width="2"/>
+  <polygon points="580,385 575,375 585,375" fill="rgba(168,85,247,0.4)"/>
+
+  <!-- 标题 -->
+  <text x="400" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">模型的可信度层级</text>
+
+  <!-- 底部说明 -->
+  <text x="400" y="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="400" fill="#c4b5fd" text-anchor="middle" dominant-baseline="middle">可靠性递减 → 数学模型在任何时空都成立，社会科学模型需谨慎使用</text>
+</svg>
