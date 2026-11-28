@@ -66,6 +66,12 @@
     "group": "第六章 · 进阶：记忆与自进化"
   },
   {
+    "slug": "memory-hindsight",
+    "title": "Agent 记忆：通用设计与 Hindsight 的对照",
+    "group": "第六章 · 进阶：记忆与自进化",
+    "extended": true
+  },
+  {
     "slug": "sessions",
     "title": "Agent 会话与状态：理论体系与最佳实践（通用版）",
     "group": "第七章 · 容器：任务住在哪里"
