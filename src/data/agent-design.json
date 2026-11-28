@@ -2,76 +2,76 @@
   {
     "slug": "loop",
     "title": "Agent 循环",
-    "group": "引擎"
+    "group": "第〇章 · 引擎：一切能力转起来的心脏"
   },
   {
     "slug": "context",
     "title": "Agent 上下文工程",
-    "group": "空间"
+    "group": "第一章 · 空间：一切能力共享的窗口"
   },
   {
     "slug": "tools",
     "title": "Agent 工具",
-    "group": "基础"
+    "group": "第二章 · 基础：单个 Agent 怎么做事"
   },
   {
     "slug": "permissions",
     "title": "Agent 权限设计",
-    "group": "基础"
+    "group": "第二章 · 基础：单个 Agent 怎么做事"
   },
   {
     "slug": "orchestration",
     "title": "Agent 编排",
-    "group": "系统"
+    "group": "第三章 · 系统：多个执行单元怎么协同"
   },
   {
     "slug": "planning",
     "title": "Agent 规划",
-    "group": "系统"
+    "group": "第三章 · 系统：多个执行单元怎么协同"
   },
   {
     "slug": "observability",
     "title": "Agent 日志模型与可观测性",
-    "group": "观测"
+    "group": "第四章 · 观测：它到底做了什么"
   },
   {
     "slug": "trace-example",
     "title": "执行追踪的通用案例",
-    "group": "观测"
+    "group": "第四章 · 观测：它到底做了什么"
   },
   {
     "slug": "testability",
     "title": "Agent 可测试性",
-    "group": "质量"
+    "group": "第五章 · 质量：守底线与拉上限"
   },
   {
     "slug": "evaluation",
     "title": "Agent 评测",
-    "group": "质量"
+    "group": "第五章 · 质量：守底线与拉上限"
   },
   {
     "slug": "memory",
     "title": "Agent 记忆与跨会话经验",
-    "group": "记忆与自进化"
+    "group": "第六章 · 进阶：记忆与自进化"
   },
   {
     "slug": "memory-model",
     "title": "Agent 记忆领域模型",
-    "group": "记忆与自进化"
+    "group": "第六章 · 进阶：记忆与自进化"
   },
   {
     "slug": "sessions",
     "title": "Agent 会话与状态",
-    "group": "会话"
+    "group": "第七章 · 容器：任务住在哪里"
   },
   {
     "slug": "collaboration",
     "title": "多 Agent 协作",
-    "group": "协作"
+    "group": "第八章 · 队伍：多个 Agent 之间怎么配合"
   },
   {
     "slug": "knowledge",
     "title": "Agent 知识库与可信证据",
-    "group": "知识"
+    "group": "第九章 · 知识：执行时从哪里取得可信证据"
   }
 ]
