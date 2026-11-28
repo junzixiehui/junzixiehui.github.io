@@ -1,0 +1,44 @@
+---
+const { title = 'Star Grek', description = 'Star Grek 的个人网站。关于思维模型、AI Agent 与工程实践。', home = false } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="wrap bar">
+    <a class="brand" href="/">Star Grek<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="/collections/" aria-current={home ? undefined : 'page'}>合集</a>
+      <a href="/#about">关于</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><slot /></main>
+  <footer class="wrap bar">
+    <a class="brand" href="/">Star Grek<span>.</span></a>
+    <a href="https://github.com/junzixiehui">GitHub ↗</a>
+  </footer>
+</body>
+</html>
+<style is:global>
+  :root { color-scheme:dark; background:#141619; color:#f0ede7; --muted:#bab6af; --accent:#b1c2ff; --line:#484a4e; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; line-height:1.65; }
+  .wrap { width:min(73rem,100% - clamp(2rem,7vw,7rem)); margin-inline:auto; }
+  a { color:var(--accent); text-underline-offset:.25em; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:4.75rem; border-bottom:1px solid var(--line); }
+  .bar nav { display:flex; gap:clamp(1rem,4vw,2.5rem); }
+  .bar nav a,.bar > a { color:inherit; text-decoration:none; }
+  .bar a:hover,.bar [aria-current] { color:var(--accent); }
+  .brand { font-size:1.25rem; font-weight:750; letter-spacing:-.035em; }
+  .brand span { color:#e9bc8f; }
+  footer.bar { border-top:1px solid var(--line); border-bottom:0; margin-top:clamp(3rem,9vw,8rem); }
+  .skip { position:absolute; left:1rem; top:1rem; transform:translateY(-200%); background:#141619; padding:.5rem; }
+  .skip:focus { transform:none; }
+</style>
