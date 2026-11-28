@@ -1,0 +1,26 @@
+---
+import Book from '../../../layouts/Book.astro';
+import CollectionCover from '../../../components/CollectionCover.astro';
+import { collections } from '../../../data/collections';
+import articles from '../../../data/agent-design.json';
+const item = collections.find((entry) => entry.slug === 'agent-design');
+const groups = [...new Set(articles.map((article) => article.group))];
+---
+<Book title={item.title} collection={item.slug}>
+  <h1>{item.title}</h1>
+  <p>{item.description}</p>
+  <div class="book-cover"><CollectionCover item={item} /></div>
+  {groups.map((group) => (
+    <section>
+      <h2>{group}</h2>
+      <ul>
+        {articles.filter((article) => article.group === group).map((article) => (
+          <li><a href={`/collections/agent-design/${article.slug}/`}>{article.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Book>
+<style>
+  .book-cover { width:min(100%,24rem); margin:1.4rem 0; }
+</style>

@@ -10,4 +10,15 @@ export const collections = [
     color: '#e9bc8f',
     ink: '#2b1c15',
   },
+  {
+    slug: 'agent-design',
+    title: 'Agent 设计',
+    description: '从循环和上下文出发，理解如何设计、运行和验证一个可靠的 Agent 系统。',
+    detail: '十五篇 · 通用设计',
+    featured: true,
+    coverLine: '从运行机制到工程验证',
+    coverTitle: ['Agent', '设计'],
+    color: '#b6c9bd',
+    ink: '#182b23',
+  },
 ];

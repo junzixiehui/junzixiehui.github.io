@@ -1,6 +1,7 @@
 ---
 const { frontmatter, title = frontmatter?.title } = Astro.props;
-const root = '/collections/thinking-models/';
+const collection = Astro.props.collection ?? frontmatter?.collection ?? 'thinking-models';
+const root = `/collections/${collection}/`;
 ---
 <!doctype html>
 <html lang="zh-CN">
