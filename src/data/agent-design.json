@@ -1,77 +1,83 @@
 [
   {
     "slug": "loop",
-    "title": "Agent 循环",
+    "title": "Agent 循环：理论体系与最佳实践（通用版）",
     "group": "第〇章 · 引擎：一切能力转起来的心脏"
   },
   {
     "slug": "context",
-    "title": "Agent 上下文工程",
+    "title": "Agent 上下文工程：理论体系与最佳实践（通用版）",
     "group": "第一章 · 空间：一切能力共享的窗口"
   },
   {
     "slug": "tools",
-    "title": "Agent 工具",
+    "title": "Agent 工具：理论体系与最佳实践（通用版）",
     "group": "第二章 · 基础：单个 Agent 怎么做事"
   },
   {
     "slug": "permissions",
-    "title": "Agent 权限设计",
+    "title": "Agent Harness 权限设计：理论体系与最佳实践（通用版）",
     "group": "第二章 · 基础：单个 Agent 怎么做事"
   },
   {
+    "slug": "sandbox",
+    "title": "Agent 沙箱：隔离原理、企业实践与使用判断",
+    "group": "第二章 · 基础：单个 Agent 怎么做事",
+    "extended": true
+  },
+  {
     "slug": "orchestration",
-    "title": "Agent 编排",
+    "title": "Agent 编排：理论体系与最佳实践（通用版）",
     "group": "第三章 · 系统：多个执行单元怎么协同"
   },
   {
     "slug": "planning",
-    "title": "Agent 规划",
+    "title": "Agent 规划：理论体系与最佳实践（通用版）",
     "group": "第三章 · 系统：多个执行单元怎么协同"
   },
   {
     "slug": "observability",
-    "title": "Agent 日志模型与可观测性",
+    "title": "Agent 日志模型与可观测性设计指南（通用版）",
     "group": "第四章 · 观测：它到底做了什么"
   },
   {
     "slug": "trace-example",
-    "title": "执行追踪的通用案例",
+    "title": "Agent 设计 · 日志模型 · 可观测性",
     "group": "第四章 · 观测：它到底做了什么"
   },
   {
     "slug": "testability",
-    "title": "Agent 可测试性",
+    "title": "Agent 可测试性：理论、模型与落地",
     "group": "第五章 · 质量：守底线与拉上限"
   },
   {
     "slug": "evaluation",
-    "title": "Agent 评测",
+    "title": "Agent 评测：理论体系与最佳实践（通用版）",
     "group": "第五章 · 质量：守底线与拉上限"
   },
   {
     "slug": "memory",
-    "title": "Agent 记忆与跨会话经验",
+    "title": "Agent 记忆：跨会话经验沉淀 —— 理论体系与最佳实践（V2 通用版）",
     "group": "第六章 · 进阶：记忆与自进化"
   },
   {
     "slug": "memory-model",
-    "title": "Agent 记忆领域模型",
+    "title": "Agent 记忆模型领域设计（终稿）",
     "group": "第六章 · 进阶：记忆与自进化"
   },
   {
     "slug": "sessions",
-    "title": "Agent 会话与状态",
+    "title": "Agent 会话与状态：理论体系与最佳实践（通用版）",
     "group": "第七章 · 容器：任务住在哪里"
   },
   {
     "slug": "collaboration",
-    "title": "多 Agent 协作",
+    "title": "Agent 协作：多 Agent 协作的理论体系与最佳实践（通用版）",
     "group": "第八章 · 队伍：多个 Agent 之间怎么配合"
   },
   {
     "slug": "knowledge",
-    "title": "Agent 知识库与可信证据",
+    "title": "Agent 知识库：从文档仓库到可信上下文（通用版）",
     "group": "第九章 · 知识：执行时从哪里取得可信证据"
   }
 ]

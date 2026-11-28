@@ -14,7 +14,7 @@ export const collections = [
     slug: 'agent-design',
     title: 'Agent 设计体系',
     description: '从循环和上下文出发，理解如何设计、运行和验证一个可靠的 Agent 系统。',
-    detail: '十章 · 十五篇',
+    detail: '十章 · 16 篇（含延伸阅读）',
     featured: true,
     coverLine: '从运行机制到工程验证',
     coverTitle: ['Agent', '设计体系'],

@@ -15,12 +15,13 @@ const groups = [...new Set(articles.map((article) => article.group))];
       <h2>{group}</h2>
       <ul>
         {articles.filter((article) => article.group === group).map((article) => (
-          <li><a href={`/collections/agent-design/${article.slug}/`}>{article.title}</a></li>
+          <li><a href={`/collections/agent-design/${article.slug}/`}>{article.title}</a>{article.extended && <span class="extension">延伸阅读</span>}</li>
         ))}
       </ul>
     </section>
   ))}
 </Book>
 <style>
+  .extension { color:#b9bdc8; font-size:.8rem; margin-inline-start:.6rem; }
   .book-cover { width:min(100%,24rem); margin:1.4rem 0; }
 </style>
