@@ -1,0 +1,24 @@
+---
+import Book from '../../../layouts/Book.astro';
+const title = '程序员 AI 视角下的底层思维模型';
+const sections = Object.values(import.meta.glob('./*.md', { eager: true }))
+  .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+const chapters = [
+  { number: 1, title: '我们是如何被经验困住的' },
+  { number: 2, title: '什么是模型' },
+];
+---
+<Book title={title}>
+  <h1>{title}</h1>
+  <p>推导比记忆更重要。</p>
+  <h2>第一篇 · 元认知</h2>
+  {chapters.map(({ number, title }) => (
+    <section>
+      <h3>第{number}章 · {title}</h3>
+      <ul>
+        {sections.filter((section) => section.frontmatter.chapter === number)
+          .map((section) => <li><a href={section.url}>{section.frontmatter.title}</a></li>)}
+      </ul>
+    </section>
+  ))}
+</Book>

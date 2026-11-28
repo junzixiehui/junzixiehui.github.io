@@ -23,6 +23,11 @@ const posts = Object.values(import.meta.glob('./posts/*.md', { eager: true }))
     <main>
       <h1>把复杂问题想清楚。</h1>
       <p>我是 Star Grek，一名 AI Agent 工程师。</p>
+      <section aria-labelledby="collections">
+        <h2 id="collections">精选合集</h2>
+        <h3><a href="/collections/thinking-models/">程序员 AI 视角下的底层思维模型</a></h3>
+        <p>第一篇 · 元认知</p>
+      </section>
       {posts.length > 0 && (
         <section aria-labelledby="posts">
           <h2 id="posts">文章</h2>
