@@ -1,0 +1,16 @@
+---
+const { item } = Astro.props;
+---
+{item.image ? <img src={item.image} alt="" width="1000" height="370" /> : (
+  <div class="cover" aria-hidden="true" style={`--cover:${item.color};--ink:${item.ink}`}>
+    <span>Star Grek</span>
+    <strong>{item.coverTitle.map((line) => <span>{line}</span>)}</strong>
+    <span>{item.coverLine}</span>
+  </div>
+)}
+<style>
+  img { width:100%; height:auto; display:block; }
+  .cover { aspect-ratio:1.5; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(1rem,3vw,2rem); background:var(--cover); color:var(--ink); }
+  .cover > span { font-size:.8rem; font-weight:650; }
+  .cover strong { display:grid; font-family:"Songti SC","Noto Serif CJK SC",serif; font-size:clamp(1.8rem,4vw,3.5rem); line-height:1.02; }
+</style>
